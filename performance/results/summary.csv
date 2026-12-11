@@ -1,0 +1,16 @@
+scenario,users,request,samples,error_pct,mean_ms,median_ms,p90_ms,p95_ms,throughput_per_s,kb_per_response
+before,10,2 - events_all (viewport bbox),50,0.0,2279,2457,3038,4206,1.82,1633.9
+before,10,1 - events_all (all events),50,0.0,2239,2436,3182,3323,1.87,1633.9
+before,20,2 - events_all (viewport bbox),100,0.0,4553,4744,6029,6549,1.85,1633.9
+before,20,1 - events_all (all events),100,0.0,4723,4976,6149,8251,1.88,1633.9
+before,40,2 - events_all (viewport bbox),200,3.0,8492,9816,10824,12145,1.93,1584.9
+before,40,1 - events_all (all events),200,3.5,9372,10068,13974,18003,1.97,1576.7
+after,10,2 - events_all (viewport bbox),50,0.0,644,530,1022,1924,3.63,36.0
+after,10,1 - events_all (all events),50,0.0,1312,1315,2058,2235,3.52,1633.9
+after,20,2 - events_all (viewport bbox),100,0.0,1436,1430,2111,2358,3.82,36.0
+after,20,1 - events_all (all events),100,0.0,2738,2664,4179,5339,3.77,1633.9
+after,40,2 - events_all (viewport bbox),200,0.0,3012,3003,4795,5033,3.69,36.0
+after,40,1 - events_all (all events),200,0.0,6175,6388,7991,10506,3.67,1633.9
+after_viewport,10,2 - events_all (viewport bbox),50,0.0,16,12,30,30,10.98,36.0
+after_viewport,20,2 - events_all (viewport bbox),100,0.0,15,12,28,28,20.8,36.0
+after_viewport,40,2 - events_all (viewport bbox),200,0.0,11,10,14,14,40.76,36.0

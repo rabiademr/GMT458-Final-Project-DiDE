@@ -1,0 +1,479 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797014800102,354,1 - events_all (all events),200,OK,Citizens viewing the map 1-1,text,true,,1673083,191,4,4,http://localhost:3000/api/events_all,325,0,7
+1797014800201,621,1 - events_all (all events),200,OK,Citizens viewing the map 1-2,text,true,,1673083,191,6,6,http://localhost:3000/api/events_all,593,0,0
+1797014800327,669,1 - events_all (all events),200,OK,Citizens viewing the map 1-3,text,true,,1673083,191,8,8,http://localhost:3000/api/events_all,641,0,1
+1797014800458,971,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-1,text,true,,1673083,220,11,11,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",944,0,0
+1797014800447,1157,1 - events_all (all events),200,OK,Citizens viewing the map 1-4,text,true,,1673083,191,13,13,http://localhost:3000/api/events_all,1130,0,1
+1797014800576,1526,1 - events_all (all events),200,OK,Citizens viewing the map 1-5,text,true,,1673083,191,17,17,http://localhost:3000/api/events_all,1498,0,0
+1797014800996,1365,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-3,text,true,,1673083,220,19,19,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",1338,0,0
+1797014800822,1744,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-2,text,true,,1673083,220,20,20,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",1720,0,0
+1797014800700,2036,1 - events_all (all events),200,OK,Citizens viewing the map 1-6,text,true,,1673083,191,22,22,http://localhost:3000/api/events_all,2012,0,1
+1797014800825,2108,1 - events_all (all events),200,OK,Citizens viewing the map 1-7,text,true,,1673083,191,23,23,http://localhost:3000/api/events_all,2082,0,1
+1797014800952,2153,1 - events_all (all events),200,OK,Citizens viewing the map 1-8,text,true,,1673083,191,25,25,http://localhost:3000/api/events_all,2128,0,1
+1797014801076,2628,1 - events_all (all events),200,OK,Citizens viewing the map 1-9,text,true,,1673083,191,30,30,http://localhost:3000/api/events_all,2604,0,1
+1797014801326,2781,1 - events_all (all events),200,OK,Citizens viewing the map 1-11,text,true,,1673083,191,33,33,http://localhost:3000/api/events_all,2757,0,1
+1797014801604,2677,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-4,text,true,,1673083,220,34,34,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",2652,0,0
+1797014801430,3027,1 - events_all (all events),200,OK,Citizens viewing the map 1-1,text,true,,1673083,191,36,36,http://localhost:3000/api/events_all,3002,0,0
+1797014801201,3430,1 - events_all (all events),200,OK,Citizens viewing the map 1-10,text,true,,1673083,191,37,37,http://localhost:3000/api/events_all,3405,0,1
+1797014801577,3858,1 - events_all (all events),200,OK,Citizens viewing the map 1-13,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,3834,0,1
+1797014801450,4161,1 - events_all (all events),200,OK,Citizens viewing the map 1-12,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,4135,0,1
+1797014802103,3682,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-5,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",3658,0,0
+1797014802736,3369,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-6,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",3343,0,0
+1797014803105,3176,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-8,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",3151,0,0
+1797014802933,3523,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-7,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",3498,0,0
+1797014802362,4342,1 - events_all (all events),200,OK,Citizens viewing the map 1-3,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,4317,0,0
+1797014802566,4310,1 - events_all (all events),200,OK,Citizens viewing the map 1-2,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,4286,0,0
+1797014801702,5349,1 - events_all (all events),200,OK,Citizens viewing the map 1-14,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5324,0,1
+1797014801826,5535,1 - events_all (all events),200,OK,Citizens viewing the map 1-15,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5508,0,1
+1797014801951,5584,1 - events_all (all events),200,OK,Citizens viewing the map 1-16,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5555,0,1
+1797014802075,5949,1 - events_all (all events),200,OK,Citizens viewing the map 1-17,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5922,0,1
+1797014803704,4618,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-9,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4592,0,0
+1797014802201,6355,1 - events_all (all events),200,OK,Citizens viewing the map 1-18,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,6327,0,1
+1797014802327,6481,1 - events_all (all events),200,OK,Citizens viewing the map 1-19,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,6454,0,1
+1797014802453,6589,1 - events_all (all events),200,OK,Citizens viewing the map 1-20,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,6561,0,1
+1797014804107,5144,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-11,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5117,0,0
+1797014804282,5142,1 - events_all (all events),200,OK,Citizens viewing the map 1-4,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5114,0,0
+1797014802576,7177,1 - events_all (all events),200,OK,Citizens viewing the map 1-21,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,7152,0,0
+1797014802701,7920,1 - events_all (all events),200,OK,Citizens viewing the map 1-22,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,7893,0,1
+1797014805435,5475,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-13,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5448,0,0
+1797014805611,5517,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-12,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5494,0,0
+1797014802826,8466,1 - events_all (all events),200,OK,Citizens viewing the map 1-23,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,8443,0,1
+1797014805785,5793,1 - events_all (all events),200,OK,Citizens viewing the map 1-5,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5770,0,0
+1797014806104,5690,1 - events_all (all events),200,OK,Citizens viewing the map 1-6,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5667,0,0
+1797014806280,5713,1 - events_all (all events),200,OK,Citizens viewing the map 1-8,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5690,0,0
+1797014806456,5702,1 - events_all (all events),200,OK,Citizens viewing the map 1-7,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,5678,0,0
+1797014806704,5626,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-3,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5600,0,0
+1797014807361,5175,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-15,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5147,0,0
+1797014807534,5192,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-16,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5162,0,0
+1797014806876,6036,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-2,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6008,0,0
+1797014807050,6031,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-14,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6003,0,0
+1797014802951,10301,1 - events_all (all events),200,OK,Citizens viewing the map 1-24,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10275,0,1
+1797014803076,10503,1 - events_all (all events),200,OK,Citizens viewing the map 1-25,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10480,0,1
+1797014803202,10657,1 - events_all (all events),200,OK,Citizens viewing the map 1-26,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10634,0,0
+1797014808023,6528,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-17,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6505,0,0
+1797014803326,11717,1 - events_all (all events),500,Internal Server Error,Citizens viewing the map 1-27,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,191,40,40,http://localhost:3000/api/events_all,11717,0,1
+1797014808321,6742,1 - events_all (all events),200,OK,Citizens viewing the map 1-9,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,6718,0,0
+1797014808555,6826,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-18,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6802,0,0
+1797014804632,10970,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-10,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10945,0,0
+1797014804457,11309,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-1,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",11283,0,0
+1797014803446,12505,1 - events_all (all events),200,OK,Citizens viewing the map 1-28,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,12479,0,1
+1797014809041,7124,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-20,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7099,0,0
+1797014809250,7098,1 - events_all (all events),200,OK,Citizens viewing the map 1-11,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,7072,0,0
+1797014809423,7111,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-4,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7083,0,0
+1797014803572,13133,1 - events_all (all events),200,OK,Citizens viewing the map 1-29,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,13102,0,1
+1797014809753,7281,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-21,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7248,0,0
+1797014803700,13546,1 - events_all (all events),200,OK,Citizens viewing the map 1-30,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,13514,0,0
+1797014803827,13586,1 - events_all (all events),200,OK,Citizens viewing the map 1-31,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,13554,0,1
+1797014810621,6966,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-22,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6935,0,0
+1797014803948,14364,1 - events_all (all events),200,OK,Citizens viewing the map 1-32,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,14322,0,1
+1797014810911,7581,1 - events_all (all events),200,OK,Citizens viewing the map 1-13,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,7553,0,0
+1797014811130,7528,1 - events_all (all events),200,OK,Citizens viewing the map 1-12,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,7504,0,0
+1797014811293,7539,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-23,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7515,0,0
+1797014804077,15180,1 - events_all (all events),200,OK,Citizens viewing the map 1-33,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,15152,0,1
+1797014804200,15305,1 - events_all (all events),500,Internal Server Error,Citizens viewing the map 1-34,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,191,40,40,http://localhost:3000/api/events_all,15305,0,0
+1797014812331,7174,1 - events_all (all events),500,Internal Server Error,Citizens viewing the map 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,191,40,40,http://localhost:3000/api/events_all,7174,0,0
+1797014811580,8178,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-5,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8152,0,0
+1797014811795,8202,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-6,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8178,0,0
+1797014811995,8238,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-8,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8210,0,0
+1797014812159,8349,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-7,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8321,0,0
+1797014808807,11888,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-19,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",11860,0,0
+1797014812537,8422,1 - events_all (all events),200,OK,Citizens viewing the map 1-15,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,8393,0,0
+1797014812727,8404,1 - events_all (all events),200,OK,Citizens viewing the map 1-16,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,8373,0,0
+1797014812913,8418,1 - events_all (all events),200,OK,Citizens viewing the map 1-2,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,8387,0,0
+1797014813082,8484,1 - events_all (all events),200,OK,Citizens viewing the map 1-14,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,8453,0,0
+1797014813252,8537,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-24,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8504,0,0
+1797014804321,18092,1 - events_all (all events),200,OK,Citizens viewing the map 1-35,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,18053,0,1
+1797014813580,9102,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-25,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9078,0,0
+1797014813859,9004,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-26,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8977,0,0
+1797014804448,18653,1 - events_all (all events),200,OK,Citizens viewing the map 1-36,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,18625,0,1
+1797014804577,19054,1 - events_all (all events),200,OK,Citizens viewing the map 1-37,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,19025,0,1
+1797014804697,19199,1 - events_all (all events),200,OK,Citizens viewing the map 1-38,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,19174,0,1
+1797014804826,19299,1 - events_all (all events),200,OK,Citizens viewing the map 1-39,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,19263,0,0
+1797014814552,9960,1 - events_all (all events),200,OK,Citizens viewing the map 1-17,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9889,0,0
+1797014815044,9702,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-27,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9670,0,0
+1797014815064,9849,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-9,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9816,0,0
+1797014815383,9706,1 - events_all (all events),200,OK,Citizens viewing the map 1-18,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9670,0,0
+1797014815603,9657,1 - events_all (all events),200,OK,Citizens viewing the map 1-10,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9622,0,0
+1797014815767,9676,1 - events_all (all events),200,OK,Citizens viewing the map 1-1,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9634,0,0
+1797014816535,9087,1 - events_all (all events),500,Internal Server Error,Citizens viewing the map 1-4,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,191,40,40,http://localhost:3000/api/events_all,9087,0,0
+1797014816349,9273,2 - events_all (viewport bbox),500,Internal Server Error,Citizens viewing the map 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9273,0,0
+1797014815951,9710,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-28,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9664,0,0
+1797014804946,20910,1 - events_all (all events),200,OK,Citizens viewing the map 1-40,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,20869,0,1
+1797014816166,10229,1 - events_all (all events),200,OK,Citizens viewing the map 1-20,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10198,0,0
+1797014816706,9902,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-29,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9869,0,0
+1797014817035,9795,1 - events_all (all events),200,OK,Citizens viewing the map 1-21,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9756,0,0
+1797014817247,9758,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-30,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9722,0,0
+1797014817413,9772,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-31,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9743,0,0
+1797014817587,10544,1 - events_all (all events),200,OK,Citizens viewing the map 1-22,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10513,0,0
+1797014818312,10284,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-32,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10251,0,0
+1797014818492,10287,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-13,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10253,0,0
+1797014818658,10362,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-12,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10331,0,0
+1797014819257,9994,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-33,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9959,0,0
+1797014819505,10030,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-34,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9998,0,0
+1797014819505,10198,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-3,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10165,0,0
+1797014818832,11104,1 - events_all (all events),200,OK,Citizens viewing the map 1-23,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,11059,0,0
+1797014819758,10379,1 - events_all (all events),200,OK,Citizens viewing the map 1-5,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10348,0,0
+1797014819998,10391,1 - events_all (all events),200,OK,Citizens viewing the map 1-6,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10342,0,0
+1797014820241,10303,1 - events_all (all events),200,OK,Citizens viewing the map 1-8,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10270,0,0
+1797014820508,10318,1 - events_all (all events),200,OK,Citizens viewing the map 1-7,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10284,0,0
+1797014820695,10356,1 - events_all (all events),200,OK,Citizens viewing the map 1-19,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10314,0,0
+1797014820958,10261,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-15,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10227,0,0
+1797014821130,10271,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-16,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10233,0,0
+1797014821331,10386,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-2,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10356,0,0
+1797014821565,10333,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-14,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10294,0,0
+1797014821788,10695,1 - events_all (all events),200,OK,Citizens viewing the map 1-24,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10664,0,0
+1797014822412,10810,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-35,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10777,0,0
+1797014822682,10722,1 - events_all (all events),200,OK,Citizens viewing the map 1-25,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10682,0,0
+1797014822862,10707,1 - events_all (all events),200,OK,Citizens viewing the map 1-26,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10678,0,0
+1797014823100,10643,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-36,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10611,0,0
+1797014823630,10484,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-37,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10454,0,0
+1797014823896,10471,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-38,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10441,0,0
+1797014824913,9784,1 - events_all (all events),200,OK,Citizens viewing the map 1-9,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9752,0,0
+1797014825088,9783,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-18,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9750,0,0
+1797014824125,11023,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-39,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10988,0,0
+1797014825442,9965,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-1,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9906,0,0
+1797014825622,9943,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-4,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9900,0,0
+1797014825622,10108,1 - events_all (all events),200,OK,Citizens viewing the map 1-11,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10080,0,0
+1797014825260,10799,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-10,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10767,0,0
+1797014825660,10797,1 - events_all (all events),200,OK,Citizens viewing the map 1-28,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10761,0,0
+1797014825856,10825,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-40,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10795,0,0
+1797014826394,10461,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-20,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10428,0,0
+1797014826607,10504,1 - events_all (all events),200,OK,Citizens viewing the map 1-29,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10461,0,0
+1797014828130,9131,2 - events_all (viewport bbox),500,Internal Server Error,Citizens viewing the map 1-22,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9131,0,0
+1797014827184,10077,1 - events_all (all events),500,Internal Server Error,Citizens viewing the map 1-31,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,191,40,40,http://localhost:3000/api/events_all,10077,0,0
+1797014824511,13081,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-17,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",13051,0,0
+1797014824745,13029,1 - events_all (all events),200,OK,Citizens viewing the map 1-27,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,12988,0,0
+1797014826830,11439,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-21,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",11394,0,0
+1797014827005,11473,1 - events_all (all events),200,OK,Citizens viewing the map 1-30,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,11432,0,0
+1797014828595,10328,1 - events_all (all events),200,OK,Citizens viewing the map 1-32,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10297,0,0
+1797014828778,10379,1 - events_all (all events),200,OK,Citizens viewing the map 1-13,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10348,0,0
+1797014829020,10356,1 - events_all (all events),200,OK,Citizens viewing the map 1-12,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10318,0,0
+1797014829250,10355,1 - events_all (all events),200,OK,Citizens viewing the map 1-33,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10317,0,0
+1797014829535,10241,1 - events_all (all events),200,OK,Citizens viewing the map 1-34,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10199,0,0
+1797014829703,10272,1 - events_all (all events),200,OK,Citizens viewing the map 1-3,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10241,0,0
+1797014829935,10322,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-23,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10289,0,0
+1797014830136,10321,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-5,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10282,0,0
+1797014830389,10461,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-6,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10418,0,0
+1797014830545,10610,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-8,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10578,0,0
+1797014830828,10610,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-7,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10565,0,0
+1797014831052,10684,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-19,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10651,0,0
+1797014831220,10716,1 - events_all (all events),200,OK,Citizens viewing the map 1-15,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10682,0,0
+1797014831718,10772,1 - events_all (all events),200,OK,Citizens viewing the map 1-2,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10738,0,0
+1797014831403,11291,1 - events_all (all events),200,OK,Citizens viewing the map 1-16,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,11251,0,0
+1797014831899,10968,1 - events_all (all events),200,OK,Citizens viewing the map 1-14,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10935,0,0
+1797014832484,10788,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-24,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10750,0,0
+1797014834369,8916,1 - events_all (all events),500,Internal Server Error,Citizens viewing the map 1-38,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,191,40,40,http://localhost:3000/api/events_all,8916,0,0
+1797014833223,10402,1 - events_all (all events),200,OK,Citizens viewing the map 1-35,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10367,0,0
+1797014833406,10470,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-25,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10436,0,0
+1797014833570,10595,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-26,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10564,0,0
+1797014833744,10595,1 - events_all (all events),200,OK,Citizens viewing the map 1-36,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10563,0,0
+1797014834116,10410,1 - events_all (all events),200,OK,Citizens viewing the map 1-37,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10379,0,0
+1797014834699,10361,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-9,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10330,0,0
+1797014834873,10397,1 - events_all (all events),200,OK,Citizens viewing the map 1-18,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10366,0,0
+1797014835150,10283,1 - events_all (all events),200,OK,Citizens viewing the map 1-39,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10255,0,0
+1797014835409,10292,1 - events_all (all events),200,OK,Citizens viewing the map 1-1,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10262,0,0
+1797014835567,10304,1 - events_all (all events),200,OK,Citizens viewing the map 1-4,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10273,0,0
+1797014835733,10352,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-11,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10320,0,0
+1797014836060,10325,1 - events_all (all events),200,OK,Citizens viewing the map 1-10,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10282,0,0
+1797014836458,10555,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-28,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10523,0,0
+1797014836856,10380,1 - events_all (all events),200,OK,Citizens viewing the map 1-20,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10340,0,0
+1797014837263,10320,1 - events_all (all events),200,OK,Citizens viewing the map 1-22,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10287,0,0
+1797014837263,10498,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-31,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10457,0,0
+1797014836683,11296,1 - events_all (all events),200,OK,Citizens viewing the map 1-40,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,11266,0,0
+1797014837593,10595,1 - events_all (all events),200,OK,Citizens viewing the map 1-17,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10566,0,0
+1797014837776,10583,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-27,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10552,0,0
+1797014838270,10313,1 - events_all (all events),200,OK,Citizens viewing the map 1-21,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10283,0,0
+1797014838480,10457,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-30,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10426,0,0
+1797014838925,10391,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-32,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10360,0,0
+1797014839158,10378,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-13,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10350,0,0
+1797014839377,10357,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-12,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10320,0,0
+1797014837112,12785,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-29,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",12756,0,0
+1797014839607,10539,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-33,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10492,0,0
+1797014839778,10581,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-34,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10549,0,0
+1797014839976,10606,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-3,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10567,0,0
+1797014840259,10820,1 - events_all (all events),200,OK,Citizens viewing the map 1-23,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10784,0,0
+1797014840458,10802,1 - events_all (all events),200,OK,Citizens viewing the map 1-5,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10759,0,0
+1797014840850,10899,1 - events_all (all events),200,OK,Citizens viewing the map 1-6,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10868,0,0
+1797014841155,10773,1 - events_all (all events),200,OK,Citizens viewing the map 1-8,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10734,0,0
+1797014841439,10771,1 - events_all (all events),200,OK,Citizens viewing the map 1-7,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10740,0,0
+1797014841736,10691,1 - events_all (all events),200,OK,Citizens viewing the map 1-19,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10646,0,0
+1797014841937,10753,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-15,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10720,0,0
+1797014842490,10380,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-2,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10334,0,0
+1797014842695,10676,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-16,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10645,0,0
+1797014843286,10406,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-38,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10374,0,0
+1797014843625,10243,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-35,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10211,0,0
+1797014843876,10190,1 - events_all (all events),200,OK,Citizens viewing the map 1-25,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10152,0,0
+1797014844165,10173,1 - events_all (all events),200,OK,Citizens viewing the map 1-26,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10133,0,0
+1797014844340,10218,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-36,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10171,0,0
+1797014844526,10318,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-37,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10275,0,0
+1797014842868,12159,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-14,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",12109,0,0
+1797014843272,11916,1 - events_all (all events),200,OK,Citizens viewing the map 1-24,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,11872,0,0
+1797014846386,9281,2 - events_all (viewport bbox),500,Internal Server Error,Citizens viewing the map 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9280,0,0
+1797014846085,9582,1 - events_all (all events),500,Internal Server Error,Citizens viewing the map 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,191,40,40,http://localhost:3000/api/events_all,9581,0,0
+1797014845061,10658,1 - events_all (all events),200,OK,Citizens viewing the map 1-9,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10595,0,0
+1797014845270,10602,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-18,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10571,0,0
+1797014845434,10730,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-39,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10698,0,0
+1797014845702,10649,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-1,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10617,0,0
+1797014845871,10654,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-4,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10621,0,0
+1797014847014,9770,1 - events_all (all events),200,OK,Citizens viewing the map 1-28,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9745,0,0
+1797014847236,10053,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-20,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10029,0,0
+1797014847584,10007,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-22,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9983,0,0
+1797014847762,9995,1 - events_all (all events),200,OK,Citizens viewing the map 1-31,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9971,0,0
+1797014847979,10067,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-40,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10043,0,0
+1797014848189,10057,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-17,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10033,0,0
+1797014848360,10167,1 - events_all (all events),200,OK,Citizens viewing the map 1-27,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10142,0,0
+1797014848584,10108,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-21,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10083,0,0
+1797014848938,9923,1 - events_all (all events),200,OK,Citizens viewing the map 1-30,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9899,0,0
+1797014849317,10066,1 - events_all (all events),200,OK,Citizens viewing the map 1-32,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10042,0,0
+1797014849537,10013,1 - events_all (all events),200,OK,Citizens viewing the map 1-13,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9990,0,0
+1797014849735,10127,1 - events_all (all events),200,OK,Citizens viewing the map 1-12,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10103,0,0
+1797014849897,10154,1 - events_all (all events),200,OK,Citizens viewing the map 1-29,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10129,0,0
+1797014850148,10115,1 - events_all (all events),200,OK,Citizens viewing the map 1-33,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10090,0,0
+1797014850360,10115,1 - events_all (all events),200,OK,Citizens viewing the map 1-34,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10086,0,0
+1797014850583,10069,1 - events_all (all events),200,OK,Citizens viewing the map 1-3,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10037,0,0
+1797014851079,10139,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-23,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10110,0,0
+1797014851260,10182,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-5,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10148,0,0
+1797014851749,9864,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-6,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9829,0,0
+1797014851928,10124,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-8,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10096,0,0
+1797014852210,10008,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-7,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9978,0,0
+1797014852428,9958,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-19,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9929,0,0
+1797014852691,9866,1 - events_all (all events),200,OK,Citizens viewing the map 1-15,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9835,0,0
+1797014852870,9869,1 - events_all (all events),200,OK,Citizens viewing the map 1-2,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9842,0,0
+1797014853371,9559,1 - events_all (all events),200,OK,Citizens viewing the map 1-16,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9530,0,0
+1797014853693,9817,1 - events_all (all events),200,OK,Citizens viewing the map 1-38,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9787,0,0
+1797014853869,9843,1 - events_all (all events),200,OK,Citizens viewing the map 1-35,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9815,0,0
+1797014854338,9575,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-26,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9546,0,0
+1797014854559,9575,1 - events_all (all events),200,OK,Citizens viewing the map 1-36,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9546,0,0
+1797014854845,9506,1 - events_all (all events),200,OK,Citizens viewing the map 1-37,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9478,0,0
+1797014854066,10513,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-25,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10483,0,0
+1797014855028,9757,1 - events_all (all events),200,OK,Citizens viewing the map 1-14,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9728,0,0
+1797014855188,9920,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-24,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9892,0,0
+1797014855668,10032,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-11,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10004,0,0
+1797014855872,10107,1 - events_all (all events),200,OK,Citizens viewing the map 1-18,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10078,0,0
+1797014856164,10030,1 - events_all (all events),200,OK,Citizens viewing the map 1-39,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10000,0,0
+1797014856351,10059,1 - events_all (all events),200,OK,Citizens viewing the map 1-1,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10028,0,0
+1797014856525,10050,1 - events_all (all events),200,OK,Citizens viewing the map 1-4,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10018,0,0
+1797014857289,9781,1 - events_all (all events),200,OK,Citizens viewing the map 1-20,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9750,0,0
+1797014856784,10451,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-28,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10419,0,0
+1797014857591,10036,1 - events_all (all events),200,OK,Citizens viewing the map 1-22,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10004,0,0
+1797014855668,12145,1 - events_all (all events),200,OK,Citizens viewing the map 1-10,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,12113,0,0
+1797014855720,12262,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-9,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",12230,0,0
+1797014857757,10394,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-31,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10364,0,0
+1797014858047,10275,1 - events_all (all events),200,OK,Citizens viewing the map 1-40,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10246,0,0
+1797014858246,10288,1 - events_all (all events),200,OK,Citizens viewing the map 1-17,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10262,0,0
+1797014859383,9315,2 - events_all (viewport bbox),500,Internal Server Error,Citizens viewing the map 1-32,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9315,0,0
+1797014859551,9148,2 - events_all (viewport bbox),500,Internal Server Error,Citizens viewing the map 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9148,0,0
+1797014858527,10197,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-27,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10170,0,0
+1797014858692,10210,1 - events_all (all events),200,OK,Citizens viewing the map 1-21,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,10184,0,0
+1797014858862,10258,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-30,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10230,0,0
+1797014859862,9767,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-12,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9739,0,0
+1797014860051,9886,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-29,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9859,0,0
+1797014860264,10037,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-33,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10011,0,0
+1797014860475,10031,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-34,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10005,0,0
+1797014861219,9450,1 - events_all (all events),200,OK,Citizens viewing the map 1-23,text,true,,1673083,191,40,40,http://localhost:3000/api/events_all,9425,0,0
+1797014860653,10340,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-3,text,true,,1673083,220,40,40,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10315,0,3
+1797014861442,10187,1 - events_all (all events),200,OK,Citizens viewing the map 1-5,text,true,,1673083,191,39,39,http://localhost:3000/api/events_all,10161,0,0
+1797014861613,10234,1 - events_all (all events),200,OK,Citizens viewing the map 1-6,text,true,,1673083,191,39,39,http://localhost:3000/api/events_all,10208,0,0
+1797014863511,8595,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-38,text,true,,1673083,220,39,39,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8573,0,0
+1797014863713,8564,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-35,text,true,,1673083,220,39,39,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8539,0,0
+1797014862053,10430,1 - events_all (all events),200,OK,Citizens viewing the map 1-8,text,true,,1673083,191,39,39,http://localhost:3000/api/events_all,10405,0,1
+1797014864135,8524,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-36,text,true,,1673083,220,39,39,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8492,0,0
+1797014864352,8475,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-37,text,true,,1673083,220,39,39,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8450,0,0
+1797014862218,10780,1 - events_all (all events),200,OK,Citizens viewing the map 1-7,text,true,,1673083,191,39,39,http://localhost:3000/api/events_all,10756,0,1
+1797014862557,10679,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-15,text,true,,1673083,220,39,39,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10649,0,1
+1797014862740,10721,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-2,text,true,,1673083,220,39,39,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10696,0,0
+1797014862386,11290,1 - events_all (all events),200,OK,Citizens viewing the map 1-19,text,true,,1673083,191,38,38,http://localhost:3000/api/events_all,11261,0,1
+1797014862930,10975,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-16,text,true,,1673083,220,38,38,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10951,0,0
+1797014863914,10195,1 - events_all (all events),200,OK,Citizens viewing the map 1-26,text,true,,1673083,191,38,38,http://localhost:3000/api/events_all,10172,0,1
+1797014864579,9753,1 - events_all (all events),200,OK,Citizens viewing the map 1-25,text,true,,1673083,191,38,38,http://localhost:3000/api/events_all,9729,0,2
+1797014864785,9736,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-14,text,true,,1673083,220,38,38,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9706,0,2
+1797014865108,9615,1 - events_all (all events),200,OK,Citizens viewing the map 1-24,text,true,,1673083,191,38,38,http://localhost:3000/api/events_all,9591,0,1
+1797014865700,9470,1 - events_all (all events),200,OK,Citizens viewing the map 1-11,text,true,,1673083,191,38,38,http://localhost:3000/api/events_all,9446,0,1
+1797014866194,9347,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-39,text,true,,1673083,220,38,38,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9322,0,0
+1797014871847,4409,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-6,text,true,,1673083,220,38,38,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4386,0,0
+1797014866410,10009,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-1,text,true,,1673083,220,37,37,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9985,0,1
+1797014871629,4957,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-5,text,true,,1673083,220,36,36,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4933,0,0
+1797014867070,9875,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-20,text,true,,1673083,220,35,35,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9849,0,1
+1797014873236,3874,1 - events_all (all events),200,OK,Citizens viewing the map 1-15,text,true,,1673083,191,35,35,http://localhost:3000/api/events_all,3849,0,0
+1797014872484,4871,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-8,text,true,,1673083,220,35,35,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4845,0,0
+1797014866575,10946,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-4,text,true,,1673083,220,34,34,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10919,0,1
+1797014872999,4692,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-7,text,true,,1673083,220,33,33,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4664,0,0
+1797014873906,4135,1 - events_all (all events),200,OK,Citizens viewing the map 1-16,text,true,,1673083,191,32,32,http://localhost:3000/api/events_all,4109,0,0
+1797014873677,4532,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-19,text,true,,1673083,220,32,32,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4506,0,0
+1797014874110,4267,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-26,text,true,,1673083,220,32,32,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4243,0,0
+1797014867813,11044,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-10,text,true,,1673083,220,32,32,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",11018,0,0
+1797014867627,11491,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-22,text,true,,1673083,220,32,32,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",11465,0,1
+1797014867235,12051,1 - events_all (all events),200,OK,Citizens viewing the map 1-28,text,true,,1673083,191,32,32,http://localhost:3000/api/events_all,12025,0,0
+1797014874332,5128,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-25,text,true,,1673083,220,32,32,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5102,0,0
+1797014874521,5117,1 - events_all (all events),200,OK,Citizens viewing the map 1-14,text,true,,1673083,191,32,32,http://localhost:3000/api/events_all,5087,0,0
+1797014867982,12109,1 - events_all (all events),200,OK,Citizens viewing the map 1-9,text,true,,1673083,191,32,32,http://localhost:3000/api/events_all,12084,0,0
+1797014875169,5243,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-11,text,true,,1673083,220,32,32,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5207,0,0
+1797014868151,12452,1 - events_all (all events),200,OK,Citizens viewing the map 1-31,text,true,,1673083,191,31,31,http://localhost:3000/api/events_all,12427,0,1
+1797014875540,5233,1 - events_all (all events),200,OK,Citizens viewing the map 1-39,text,true,,1673083,191,31,31,http://localhost:3000/api/events_all,5202,0,0
+1797014868323,12618,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-40,text,true,,1673083,220,31,31,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",12591,0,0
+1797014868534,12722,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-17,text,true,,1673083,220,31,31,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",12694,0,0
+1797014865979,15513,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-18,text,true,,1673083,220,31,31,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",15482,0,1
+1797014868698,13193,1 - events_all (all events),200,OK,Citizens viewing the map 1-32,text,true,,1673083,191,31,31,http://localhost:3000/api/events_all,13167,0,1
+1797014878376,4112,1 - events_all (all events),200,OK,Citizens viewing the map 1-26,text,true,,1673083,191,31,31,http://localhost:3000/api/events_all,4088,0,0
+1797014868724,14017,1 - events_all (all events),200,OK,Citizens viewing the map 1-27,text,true,,1673083,191,31,31,http://localhost:3000/api/events_all,13991,0,0
+1797014876944,5994,1 - events_all (all events),200,OK,Citizens viewing the map 1-20,text,true,,1673083,191,31,31,http://localhost:3000/api/events_all,5969,0,0
+1797014868699,14415,1 - events_all (all events),200,OK,Citizens viewing the map 1-13,text,true,,1673083,191,31,31,http://localhost:3000/api/events_all,14385,0,0
+1797014877110,6168,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-15,text,true,,1673083,220,31,31,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6138,0,0
+1797014878040,5728,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-16,text,true,,1673083,220,30,30,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5680,0,0
+1797014879285,4741,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-28,text,true,,1673083,220,29,29,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4708,0,0
+1797014868903,15434,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-21,text,true,,1673083,220,29,29,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",15397,0,0
+1797014879117,5399,1 - events_all (all events),200,OK,Citizens viewing the map 1-22,text,true,,1673083,191,29,29,http://localhost:3000/api/events_all,5368,0,0
+1797014878856,5854,1 - events_all (all events),200,OK,Citizens viewing the map 1-10,text,true,,1673083,191,29,29,http://localhost:3000/api/events_all,5820,0,0
+1797014879459,5510,1 - events_all (all events),200,OK,Citizens viewing the map 1-25,text,true,,1673083,191,29,29,http://localhost:3000/api/events_all,5481,0,0
+1797014879637,5522,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-14,text,true,,1673083,220,29,29,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5496,0,0
+1797014869120,16245,1 - events_all (all events),200,OK,Citizens viewing the map 1-30,text,true,,1673083,191,28,28,http://localhost:3000/api/events_all,16217,0,0
+1797014869630,15999,1 - events_all (all events),200,OK,Citizens viewing the map 1-12,text,true,,1673083,191,28,28,http://localhost:3000/api/events_all,15972,0,0
+1797014880091,6165,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-9,text,true,,1673083,220,28,28,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6135,0,0
+1797014869937,16616,1 - events_all (all events),200,OK,Citizens viewing the map 1-29,text,true,,1673083,191,27,27,http://localhost:3000/api/events_all,16575,0,0
+1797014880603,6458,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-31,text,true,,1673083,220,27,27,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6427,0,0
+1797014880774,6509,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-39,text,true,,1673083,220,27,27,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6483,0,0
+1797014880941,6513,1 - events_all (all events),200,OK,Citizens viewing the map 1-40,text,true,,1673083,191,27,27,http://localhost:3000/api/events_all,6482,0,0
+1797014874723,12777,2 - events_all (viewport bbox),500,Internal Server Error,Citizens viewing the map 1-24,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",360,220,27,27,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",12777,0,0
+1797014870301,17530,1 - events_all (all events),200,OK,Citizens viewing the map 1-33,text,true,,1673083,191,27,27,http://localhost:3000/api/events_all,17502,0,1
+1797014881256,6863,1 - events_all (all events),200,OK,Citizens viewing the map 1-17,text,true,,1673083,191,27,27,http://localhost:3000/api/events_all,6828,0,0
+1797014881492,6818,1 - events_all (all events),200,OK,Citizens viewing the map 1-18,text,true,,1673083,191,27,27,http://localhost:3000/api/events_all,6768,0,0
+1797014870506,18028,1 - events_all (all events),200,OK,Citizens viewing the map 1-34,text,true,,1673083,191,27,27,http://localhost:3000/api/events_all,17988,0,1
+1797014881892,7073,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-32,text,true,,1673083,220,27,27,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7032,0,0
+1797014870669,18482,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-23,text,true,,1673083,220,27,27,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",18433,0,1
+1797014872106,17219,1 - events_all (all events),200,OK,Citizens viewing the map 1-38,text,true,,1673083,191,27,27,http://localhost:3000/api/events_all,17182,0,1
+1797014878209,11342,1 - events_all (all events),200,OK,Citizens viewing the map 1-19,text,true,,1673083,191,27,27,http://localhost:3000/api/events_all,11296,0,0
+1797014882489,7549,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-26,text,true,,1673083,220,27,27,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7508,0,0
+1797014882741,7475,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-27,text,true,,1673083,220,26,26,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7430,0,0
+1797014882939,7452,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-20,text,true,,1673083,220,26,26,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7409,0,0
+1797014883114,7742,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-13,text,true,,1673083,220,25,25,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7707,0,0
+1797014872659,18554,1 - events_all (all events),200,OK,Citizens viewing the map 1-36,text,true,,1673083,191,24,24,http://localhost:3000/api/events_all,18527,0,1
+1797014884027,7592,1 - events_all (all events),200,OK,Citizens viewing the map 1-28,text,true,,1673083,191,24,24,http://localhost:3000/api/events_all,7560,0,0
+1797014884338,7454,1 - events_all (all events),200,OK,Citizens viewing the map 1-21,text,true,,1673083,191,24,24,http://localhost:3000/api/events_all,7418,0,0
+1797014884517,7489,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-22,text,true,,1673083,220,24,24,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7445,0,0
+1797014872828,19395,1 - events_all (all events),200,OK,Citizens viewing the map 1-37,text,true,,1673083,191,23,23,http://localhost:3000/api/events_all,19368,0,0
+1797014884711,7681,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-10,text,true,,1673083,220,23,23,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7651,0,0
+1797014884970,7588,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-25,text,true,,1673083,220,22,22,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7559,0,0
+1797014885629,7377,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-12,text,true,,1673083,220,21,21,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7346,0,0
+1797014886554,6622,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-29,text,true,,1673083,220,20,20,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6591,0,0
+1797014887062,6374,1 - events_all (all events),200,OK,Citizens viewing the map 1-31,text,true,,1673083,191,20,20,http://localhost:3000/api/events_all,6344,0,0
+1797014887284,6453,1 - events_all (all events),200,OK,Citizens viewing the map 1-39,text,true,,1673083,191,20,20,http://localhost:3000/api/events_all,6422,0,0
+1797014872277,21667,1 - events_all (all events),200,OK,Citizens viewing the map 1-35,text,true,,1673083,191,20,20,http://localhost:3000/api/events_all,21618,0,0
+1797014887454,6784,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-40,text,true,,1673083,220,20,20,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6747,0,0
+1797014887500,7070,1 - events_all (all events),200,OK,Citizens viewing the map 1-24,text,true,,1673083,191,20,20,http://localhost:3000/api/events_all,7033,0,0
+1797014887831,6960,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-33,text,true,,1673083,220,20,20,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6918,0,0
+1797014888119,7071,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-17,text,true,,1673083,220,20,20,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7040,0,0
+1797014888534,6938,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-34,text,true,,1673083,220,19,19,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6895,0,0
+1797014888966,6678,1 - events_all (all events),200,OK,Citizens viewing the map 1-32,text,true,,1673083,191,19,19,http://localhost:3000/api/events_all,6649,0,0
+1797014889151,6654,1 - events_all (all events),200,OK,Citizens viewing the map 1-23,text,true,,1673083,191,19,19,http://localhost:3000/api/events_all,6626,0,0
+1797014888310,7675,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-18,text,true,,1673083,220,19,19,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",7634,0,0
+1797014885366,10802,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-30,text,true,,1673083,220,18,18,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",10774,0,0
+1797014889552,6776,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-19,text,true,,1673083,220,18,18,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",6750,0,0
+1797014890216,6333,1 - events_all (all events),200,OK,Citizens viewing the map 1-27,text,true,,1673083,191,17,17,http://localhost:3000/api/events_all,6305,0,0
+1797014891213,5611,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-36,text,true,,1673083,220,17,17,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5580,0,0
+1797014891620,5502,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-28,text,true,,1673083,220,17,17,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5475,0,0
+1797014891792,5496,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-21,text,true,,1673083,220,16,16,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5464,0,0
+1797014892223,5576,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-37,text,true,,1673083,220,15,15,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5547,0,0
+1797014893737,4379,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-39,text,true,,1673083,220,15,15,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4352,0,0
+1797014893176,5136,1 - events_all (all events),200,OK,Citizens viewing the map 1-29,text,true,,1673083,191,14,14,http://localhost:3000/api/events_all,5110,0,0
+1797014893436,5036,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-31,text,true,,1673083,220,14,14,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",5010,0,0
+1797014894792,3966,1 - events_all (all events),200,OK,Citizens viewing the map 1-33,text,true,,1673083,191,13,13,http://localhost:3000/api/events_all,3942,0,0
+1797014893944,4983,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-35,text,true,,1673083,220,13,13,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4957,0,0
+1797014894238,4856,1 - events_all (all events),200,OK,Citizens viewing the map 1-40,text,true,,1673083,191,13,13,http://localhost:3000/api/events_all,4826,0,0
+1797014889325,9930,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-38,text,true,,1673083,220,13,13,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",9907,0,0
+1797014895644,4106,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-32,text,true,,1673083,220,13,13,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4080,0,0
+1797014895805,4105,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-23,text,true,,1673083,220,12,12,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",4081,0,0
+1797014895472,4607,1 - events_all (all events),200,OK,Citizens viewing the map 1-34,text,true,,1673083,191,11,11,http://localhost:3000/api/events_all,4581,0,0
+1797014896824,3491,1 - events_all (all events),200,OK,Citizens viewing the map 1-36,text,true,,1673083,191,11,11,http://localhost:3000/api/events_all,3466,0,0
+1797014896549,3928,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-27,text,true,,1673083,220,11,11,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",3905,0,0
+1797014896169,4476,1 - events_all (all events),200,OK,Citizens viewing the map 1-30,text,true,,1673083,191,10,10,http://localhost:3000/api/events_all,4449,0,0
+1797014897799,3489,1 - events_all (all events),200,OK,Citizens viewing the map 1-37,text,true,,1673083,191,10,10,http://localhost:3000/api/events_all,3464,0,0
+1797014898927,2604,1 - events_all (all events),200,OK,Citizens viewing the map 1-35,text,true,,1673083,191,10,10,http://localhost:3000/api/events_all,2581,0,0
+1797014898758,2935,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-33,text,true,,1673083,220,10,10,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",2912,0,0
+1797014899256,2601,1 - events_all (all events),200,OK,Citizens viewing the map 1-38,text,true,,1673083,191,9,9,http://localhost:3000/api/events_all,2579,0,0
+1797014899094,2950,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-40,text,true,,1673083,220,9,9,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",2927,0,0
+1797014898312,3894,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-29,text,true,,1673083,220,8,8,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",3871,0,0
+1797014894570,8032,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-24,text,true,,1673083,220,7,7,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",8008,0,0
+1797014900645,2140,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-30,text,true,,1673083,220,6,6,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",2116,0,0
+1797014900315,2633,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-36,text,true,,1673083,220,5,5,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",2609,0,0
+1797014900079,3040,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-34,text,true,,1673083,220,4,4,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",3016,0,0
+1797014901289,2214,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-37,text,true,,1673083,220,3,3,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",2189,0,0
+1797014901857,1850,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-38,text,true,,1673083,220,2,2,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",1827,0,0
+1797014901532,2351,2 - events_all (viewport bbox),200,OK,Citizens viewing the map 1-35,text,true,,1673083,220,1,1,"http://localhost:3000/api/events_all?bbox=32.70,39.95,32.78,39.99",2323,0,0
