@@ -11,21 +11,6 @@
 
 ---
 
-## Progress overview
-
-| # | What the assignment asks | Weight | Status |
-|---|---|---|---|
-| 1 | Fork, own repository, folder structure, README as report, screenshots in `/images/ss` | compulsory | ✅ Done |
-| 2 | Identify and explain a contribution, at least two Scopus references | 30 % | ✅ Code done · references to be confirmed in Scopus |
-| 3 | Performance test with JMeter, screenshots | 10 % | ✅ Done |
-| 4 | Docker image ready for peers and the instructor | 15 % | ✅ Done |
-| 5 | Deploy on AWS / Render / similar + SSL (HTTPS) | 10 % + 5 % | ⏳ To do |
-| 6 | GitHub Actions CI/CD | 15 % | ✅ CI done · ⏳ deploy step activates after Task 5 |
-| 7 | AI usage report (max. one page, written by the student, with prompts) | 5 % + 5 % | ⏳ To be written by the student |
-| 8 | Pull request from a branch starting with the student ID | 20 % | ⏳ To do |
-
----
-
 ## Repository structure
 
 ```
