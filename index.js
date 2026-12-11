@@ -4841,9 +4841,10 @@ app.get('/api/events_all', tryAuth, async (req, res) => {
       const cnt = await pool.query(`SELECT count(*)::int AS n ${fromWhere}`, bbox);
       const total = cnt.rows[0].n;
       if (total > maxPoints) {
-        // ~32 x 32 cells over the requested view
-        const cellX = (bbox[2] - bbox[0]) / 32;
-        const cellY = (bbox[3] - bbox[1]) / 32;
+        // 16 x 16 cells over the requested area (= about 8 x 8 on screen, since the
+        // browser asks for the visible view plus half a screen on every side)
+        const cellX = (bbox[2] - bbox[0]) / 16;
+        const cellY = (bbox[3] - bbox[1]) / 16;
         const cl = await pool.query(
           `SELECT count(*)::int AS count,
                   avg(ST_X(o.geom)) AS lng,
