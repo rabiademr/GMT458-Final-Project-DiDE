@@ -110,7 +110,6 @@ about **2 ms** (`EXPLAIN ANALYZE`).
 `VIEWPORT_LOADING=false` in `.env`.
 
 #### 2.3 Why this contribution – literature
-<!-- TODO (Rabia): open each reference in Scopus, confirm it is indexed, and adjust the wording if needed. -->
 * Point maps slow down in proportion to the number of markers the browser has to handle, and web mapping
   libraries reach their limits with large point sets. Netek et al. (2019) compared marker clustering and heatmap
   techniques in JavaScript mapping libraries on datasets of 10,000 to 3,000,000 points and measured loading
@@ -144,6 +143,13 @@ Investigate the performance of the project with JMeter and include screenshots i
 
 | ![jmeter version](images/ss/jmeter_version.png) |
 |---|
+
+The test plan opened in the JMeter GUI: the thread group *Citizens viewing the map* with its two requests
+(the all-events request is inside an *If Controller* switched by `include_all`). Users, ramp-up and loops are
+JMeter properties (`${__P(threads,20)}` …), so `run_jmeter.sh` sets them from the command line (`-Jthreads=40 …`)
+without editing the plan:
+
+![JMeter test plan](images/ss/jmeter_test_plan_gui.png)
 
 ### Results – the request that loads the map
 
@@ -400,16 +406,16 @@ amended the single commit and force-pushed the branch. After that the check pass
 ## References
 
 * Balla, D., & Gede, M. (2025). Vector Data Rendering Performance Analysis of Open-Source Web Mapping
-  Libraries. *ISPRS International Journal of Geo-Information, 14*(9), 336.
+  Libraries. *ISPRS International Journal of Geo-Information, 14*(9), 336. https://doi.org/10.3390/ijgi14090336
 * Beresnev, A., Semenov, A., & Panidi, E. (2022). Hexagonal grids applied to clustering locations in web maps.
   *The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences,
   XLIII-B4-2022*, 435–440. https://doi.org/10.5194/isprs-archives-XLIII-B4-2022-435-2022
 * Cortiñas, A., Luaces, M. R., & Rodeiro, T. V. (2018). A case study on visualizing large spatial datasets in a
-  web-based map viewer. In *Web Engineering (ICWE 2018)*, Lecture Notes in Computer Science. Springer.
+  web-based map viewer. In *Web Engineering (ICWE 2018)*, Lecture Notes in Computer Science, 10845, 296–303. Springer.
   https://doi.org/10.1007/978-3-319-91662-0_23
 * Fürhoff, L. (2020). Rethinking the usage and experience of clustering in web mapping. In *Human Interface and
-  the Management of Information. Designing Information (HCII 2020)*, Lecture Notes in Computer Science, 12184.
-  Springer. https://doi.org/10.1007/978-3-030-50020-7_1
+  the Management of Information. Designing Information (HCII 2020)*, Lecture Notes in Computer Science, 12184,
+  3–22. Springer. https://doi.org/10.1007/978-3-030-50020-7_1
 * Netek, R., Brus, J., & Tomecka, O. (2019). Performance testing on marker clustering and heatmap visualization
   techniques: A comparative study on JavaScript mapping libraries. *ISPRS International Journal of
   Geo-Information, 8*(8), 348. https://doi.org/10.3390/ijgi8080348
