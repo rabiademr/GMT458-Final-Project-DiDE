@@ -214,10 +214,24 @@ its database had to be installed by hand. I added:
   (`imresamu/postgis`), so it runs natively on Apple Silicon as well as on Intel/AMD machines.
 * **`docker.env.example`** – the settings needed to run in Docker. The three secrets (`PGPASSWORD`, `JWT_SECRET`,
   `EMAIL_ENCRYPTION_KEY`) are left empty on purpose, so nobody runs the app with a default password or a published key.
-* The CI pipeline (Task 6) builds the image on every push and publishes it to GitHub Container Registry
-  from the `main` branch.
+* The CI pipeline (Task 6) builds the image on every push. Pushes to the default branch also publish a
+  **multi-architecture image (amd64 + arm64)** to GitHub Container Registry:
+  **`ghcr.io/rabiademr/dide-app:latest`** (tagged with the commit SHA as well).
 
 ### How to run (peers / instructor)
+**Option A – ready-made image (no build):**
+```bash
+git clone https://github.com/rabiademr/GMT458-Final-Project-DiDE.git
+cd GMT458-Final-Project-DiDE
+cp docker.env.example docker.env
+# fill in PGPASSWORD, JWT_SECRET and EMAIL_ENCRYPTION_KEY in docker.env, e.g. with: openssl rand -hex 32
+docker pull ghcr.io/rabiademr/dide-app:latest
+docker tag ghcr.io/rabiademr/dide-app:latest dide-app:latest
+docker compose --env-file docker.env -f docker-compose.app.yml up
+```
+The repository is still needed for the compose file and the database scripts that create the schema.
+
+**Option B – build the image yourself:**
 ```bash
 git clone https://github.com/rabiademr/GMT458-Final-Project-DiDE.git
 cd GMT458-Final-Project-DiDE
@@ -316,7 +330,7 @@ The original project had no automated tests (`npm test` only printed "No tests s
   400, and that cluster counts add up to the total. `npm test` runs them.
 * **Pipeline – [`.github/workflows/ci.yml`](.github/workflows/ci.yml)**, on every push and pull request:
   1. **API tests** – starts a PostGIS service, creates the schema, seeds 3,000 events, starts the app and runs `npm test`.
-  2. **Docker image** – builds the image; on `main` it is pushed to `ghcr.io/rabiademr/dide-app`.
+  2. **Docker image** – builds the image; on the default branch it publishes the amd64 + arm64 image to `ghcr.io/rabiademr/dide-app`.
   3. **Deploy to Render** – only after both jobs above succeed, calls Render's deploy hook (repository secret
      `RENDER_DEPLOY_HOOK_URL`) on `main` and on the contribution branch. Render's own auto-deploy is turned off,
      so **a version that fails the tests never reaches the live site**.
