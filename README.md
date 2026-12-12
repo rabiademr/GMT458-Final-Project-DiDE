@@ -231,6 +231,11 @@ docker compose --env-file docker.env -f docker-compose.app.yml up
 ```
 The repository is still needed for the compose file and the database scripts that create the schema.
 
+The published package is public and linked to the repository (3 platform entries: amd64, arm64 and the build
+attestation):
+
+![GHCR package](images/ss/ghcr_package_public.png)
+
 **Option B – build the image yourself:**
 ```bash
 git clone https://github.com/rabiademr/GMT458-Final-Project-DiDE.git
