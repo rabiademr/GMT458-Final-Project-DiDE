@@ -4,7 +4,7 @@
 **Course:** GMT 458 – Web GIS (Final assignment, deadline 3 January 2027)
 **Base project:** [banbar/GMT458-Final-Project-DiDE](https://github.com/banbar/GMT458-Final-Project-DiDE) (Digital Detectives of Environment)
 **Working branch:** `2210674008-spatial-index-bbox`
-**Live demo:** _to be added (Task 5)_ · **Pull request:** _to be added (Task 8)_
+**Live demo:** https://dide-rabia.onrender.com · **Pull request:** _to be added (Task 8)_
 
 > The original DiDE documentation (installation, environment variables, WFS, etc.) has been moved to
 > [`docs/DiDE_README.md`](docs/DiDE_README.md). This README is the final report of the assignment.
@@ -238,9 +238,58 @@ Deploy the project on AWS, Render or a similar service, and add an SSL certifica
 geospatial data collection.
 
 ### What I did
-⏳ _To do._ Plan: application on **Render** (Docker deploy, automatic HTTPS certificate), PostGIS database on
-**Neon**. HTTPS is not optional for DiDE: browsers only allow the Geolocation API (live GPS position, which
-DiDE uses for data collection) on secure origins.
+**Live:** https://dide-rabia.onrender.com
+
+| Part | Service | Why |
+|---|---|---|
+| Web application | **Render** – Docker web service (free plan, Frankfurt) | builds the same `Dockerfile` as Task 4; HTTPS certificate is issued and renewed automatically |
+| Database | **Neon** – serverless PostgreSQL 18 + **PostGIS 3.6** (free plan, AWS Frankfurt) | PostGIS support, no expiry date (Render's free PostgreSQL is deleted after 30 days) |
+
+**Steps**
+1. Created a Neon project in Frankfurt (same region as the app) and loaded `1_database_tables.sql`,
+   `2_example_experts.sql`, `5_performance_indexes.sql` and 50,000 synthetic events with `psql` from the
+   local Docker container.
+2. Connected Render to **only this repository** (GitHub App with "Only select repositories") and created a Docker
+   web service from the branch `2210674008-spatial-index-bbox`.
+3. Configured the app with **environment variables only** – no secrets in the code: `DATABASE_URL` (Neon,
+   `sslmode=require`), freshly generated random `JWT_SECRET` and `EMAIL_ENCRYPTION_KEY`, `NODE_ENV=production`
+   (secure cookies), `CORS_ORIGIN=https://dide-rabia.onrender.com`. The values were generated in the terminal
+   and copied to the clipboard, so they never appeared on screen.
+4. Health check path `/api/config`; Render auto-deploy is **off** – new versions are deployed by the CI/CD
+   pipeline after the tests pass (Task 6).
+
+| Neon: PostGIS and the 50,000 events | Render: deploy succeeded |
+|---|---|
+| ![](images/ss/neon_database_setup.png) | ![](images/ss/render_deploy_live.png) |
+
+| Live site (HTTPS, location permission granted) | Environment variables (values hidden) |
+|---|---|
+| ![](images/ss/deploy_live_site.png) | ![](images/ss/render_env_vars.png) |
+
+**SSL / HTTPS**
+
+![SSL certificate](images/ss/ssl_certificate.png)
+
+* TLS 1.3, HTTP/2; certificate issued by **Google Trust Services (WE1)**, valid until 17 Feb 2027, renewed
+  automatically by Render.
+* Plain `http://` requests are redirected with **301 Moved Permanently** to `https://`.
+* HTTPS is required for DiDE's data collection: browsers allow the Geolocation API only on secure origins.
+  The blue position dot in the live-site screenshot shows that location access works on the deployed site.
+
+**Problems met and fixed**
+* Neon's connection string got corrupted when pasted into the terminal (an extra comma, then the clipboard holding
+  a command instead of the URL → `invalid channel_binding value`). I read the URL with a hidden prompt
+  (`read -s`) and kept only `?sslmode=require`. ![](images/ss/neon_connection_errors.png)
+* A database password became visible in a screenshot, so I **reset the password** in Neon before using it in
+  production.
+
+**Limitations of the free plans**
+* The Render free instance sleeps after 15 minutes without traffic; the first request then takes ~50 s.
+* Uploaded photos are stored on the container's disk and are lost on a redeploy (persistent storage needs a paid
+  disk or object storage such as S3).
+* The routing engine (OSRM) is not deployed, so route calculation is unavailable on the live site.
+* The example users (`2_example_experts.sql`, password `12345Aa!.`) are loaded so that peers and the instructor
+  can try the expert features; they must be removed for a real deployment.
 
 ---
 
@@ -260,9 +309,25 @@ The original project had no automated tests (`npm test` only printed "No tests s
 * **Pipeline – [`.github/workflows/ci.yml`](.github/workflows/ci.yml)**, on every push and pull request:
   1. **API tests** – starts a PostGIS service, creates the schema, seeds 3,000 events, starts the app and runs `npm test`.
   2. **Docker image** – builds the image; on `main` it is pushed to `ghcr.io/rabiademr/dide-app`.
-  3. **Deploy** – on `main`, calls the Render deploy hook (secret `RENDER_DEPLOY_HOOK_URL`). ⏳ activated after Task 5.
+  3. **Deploy to Render** – only after both jobs above succeed, calls Render's deploy hook (repository secret
+     `RENDER_DEPLOY_HOOK_URL`) on `main` and on the contribution branch. Render's own auto-deploy is turned off,
+     so **a version that fails the tests never reaches the live site**.
 
-![GitHub Actions](images/ss/github_actions_runs.png)
+![Repository secret](images/ss/github_secret_render_hook.png)
+
+| Pipeline of one push: tests → image → deploy | All runs of the branch |
+|---|---|
+| ![pipeline](images/ss/github_actions_pipeline.png) | ![runs](images/ss/github_actions_runs.png) |
+
+After the pipeline of commit `0260229` finished, Render shows the same commit as **Live** – the deployment was
+triggered by GitHub Actions, not by Render's auto-deploy:
+
+![Render deployed by the pipeline](images/ss/render_cd_deployed.png)
+
+Render's event log confirms the trigger: the deploy of `0260229` is marked **"Triggered via Deploy Hook"**, while the
+first deploy (`5fafecf`) was started manually from the dashboard:
+
+![Render events – deploy triggered via deploy hook](images/ss/render_deploy_hook_events.png)
 
 **Problem met and fixed:** the first local run of the pipeline steps failed because DiDE refuses to start
 without the `restrictGNSS` setting; the variable was added to the workflow.
