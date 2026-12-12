@@ -305,7 +305,8 @@ geospatial data collection.
 
 **Problems met and fixed**
 * Neon's connection string got corrupted when pasted into the terminal (an extra comma, then the clipboard holding
-  a command instead of the URL → `invalid channel_binding value`). I read the URL with a hidden prompt
+  a command instead of the URL → `invalid channel_binding value`, `role "root" does not exist`,
+  `extra key/value separator`). I read the URL with a hidden prompt
   (`read -s`) and kept only `?sslmode=require`. ![](images/ss/neon_connection_errors.png)
 * A database password became visible in a screenshot, so I **reset the password** in Neon before using it in
   production.
