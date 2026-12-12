@@ -336,6 +336,8 @@ The original project had no automated tests (`npm test` only printed "No tests s
   400, and that cluster counts add up to the total. `npm test` runs them.
 * **Pipeline – [`.github/workflows/ci.yml`](.github/workflows/ci.yml)**, on every push and pull request:
   1. **API tests** – starts a PostGIS service, creates the schema, seeds 3,000 events, starts the app and runs `npm test`.
+     No secret is stored in the workflow: `JWT_SECRET` and `EMAIL_ENCRYPTION_KEY` are random values generated for each
+     run (masked in the log), and the throwaway test database needs no password.
   2. **Docker image** – builds the image; on the default branch it publishes the amd64 + arm64 image to `ghcr.io/rabiademr/dide-app`.
   3. **Deploy to Render** – only after both jobs above succeed, calls Render's deploy hook (repository secret
      `RENDER_DEPLOY_HOOK_URL`) on `main` and on the contribution branch. Render's own auto-deploy is turned off,
@@ -359,6 +361,9 @@ first deploy (`5fafecf`) was started manually from the dashboard:
 
 **Problem met and fixed:** the first local run of the pipeline steps failed because DiDE refuses to start
 without the `restrictGNSS` setting; the variable was added to the workflow.
+
+The same workflow is part of the pull request (Task 8), so it also runs for the clean branch
+`2210674008-viewport-loading`; all its runs are green as well.
 
 ---
 
