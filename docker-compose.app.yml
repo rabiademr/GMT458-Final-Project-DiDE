@@ -1,12 +1,12 @@
 # DiDE: web application + PostGIS database
 #
 # Usage:
-#   cp docker.env.example docker.env
-#   docker compose -f docker-compose.app.yml up --build
+#   cp docker.env.example docker.env      # then fill in PGPASSWORD, JWT_SECRET, EMAIL_ENCRYPTION_KEY
+#   docker compose --env-file docker.env -f docker-compose.app.yml up --build
 #   → http://localhost:3000
 #
 # The database schema and example users are created automatically on the first start.
-# To start again from an empty database: docker compose -f docker-compose.app.yml down -v
+# To start again from an empty database: docker compose --env-file docker.env -f docker-compose.app.yml down -v
 
 services:
   db:
@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${PGUSER:-postgres}
-      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD}   # from docker.env (--env-file docker.env)
       POSTGRES_DB: ${PGDATABASE:-dide_db}
     volumes:
       - dide-db-data:/var/lib/postgresql/data

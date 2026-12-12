@@ -4,7 +4,7 @@
 **Course:** GMT 458 – Web GIS (Final assignment, deadline 3 January 2027)
 **Base project:** [banbar/GMT458-Final-Project-DiDE](https://github.com/banbar/GMT458-Final-Project-DiDE) (Digital Detectives of Environment)
 **Working branch:** `2210674008-spatial-index-bbox`
-**Live demo:** https://dide-rabia.onrender.com · **Pull request:** _to be added (Task 8)_
+**Live demo:** https://dide-rabia.onrender.com · **Pull request:** [banbar/GMT458-Final-Project-DiDE#2](https://github.com/banbar/GMT458-Final-Project-DiDE/pull/2)
 
 > The original DiDE documentation (installation, environment variables, WFS, etc.) has been moved to
 > [`docs/DiDE_README.md`](docs/DiDE_README.md). This README is the final report of the assignment.
@@ -182,7 +182,7 @@ Full tables: [`performance/RESULTS.md`](performance/RESULTS.md) · raw data: [`p
 
 ### How to repeat the test
 ```bash
-docker compose -f docker-compose.app.yml up -d --build
+docker compose --env-file docker.env -f docker-compose.app.yml up -d --build
 docker exec -i dide-db psql -U postgres -d dide_db -v n=50000 < performance/seed_events.sql
 bash performance/run_jmeter.sh after                          # both requests
 INCLUDE_ALL=false bash performance/run_jmeter.sh after_viewport # only what the new map sends
@@ -206,7 +206,8 @@ its database had to be installed by hand. I added:
   scripts in `docs/initial_setup/` (tables, example users, new indexes) run automatically. Uploads and the
   database are kept in named volumes. The PostGIS image is the multi-architecture build
   (`imresamu/postgis`), so it runs natively on Apple Silicon as well as on Intel/AMD machines.
-* **`docker.env.example`** – the settings needed to run in Docker.
+* **`docker.env.example`** – the settings needed to run in Docker. The three secrets (`PGPASSWORD`, `JWT_SECRET`,
+  `EMAIL_ENCRYPTION_KEY`) are left empty on purpose, so nobody runs the app with a default password or a published key.
 * The CI pipeline (Task 6) builds the image on every push and publishes it to GitHub Container Registry
   from the `main` branch.
 
@@ -216,7 +217,8 @@ git clone https://github.com/rabiademr/GMT458-Final-Project-DiDE.git
 cd GMT458-Final-Project-DiDE
 git checkout 2210674008-spatial-index-bbox
 cp docker.env.example docker.env
-docker compose -f docker-compose.app.yml up --build
+# fill in PGPASSWORD, JWT_SECRET and EMAIL_ENCRYPTION_KEY in docker.env, e.g. with: openssl rand -hex 32
+docker compose --env-file docker.env -f docker-compose.app.yml up --build
 # → http://localhost:3000   (example users: password 12345Aa!.)
 ```
 Optional test data: `docker exec -i dide-db psql -U postgres -d dide_db -v n=50000 < performance/seed_events.sql`
@@ -352,7 +354,46 @@ Create a pull request from a new branch starting with the student ID, so that th
 into DiDE in the future.
 
 ### What I did
-⏳ _To do._ Branch `2210674008-spatial-index-bbox` → `banbar/GMT458-Final-Project-DiDE`.
+**Pull request: [https://github.com/banbar/GMT458-Final-Project-DiDE/pull/2](https://github.com/banbar/GMT458-Final-Project-DiDE/pull/2)** — `rabiademr:2210674008-viewport-loading` → `banbar:main`, 1 commit, 17 files,
+no conflicts with the base branch, all checks passed.
+
+This branch (`2210674008-spatial-index-bbox`) is my working and report branch: its README was replaced by this
+report and it contains screenshots and JMeter result dashboards, which should not end up in DiDE. For the pull
+request I therefore created a second, clean branch from `main`, **`2210674008-viewport-loading`**, that contains only
+the contribution itself:
+
+| Part | Files |
+|---|---|
+| Viewport loading, clustering, indexes | `index.js`, `public/app.js`, `docs/initial_setup/5_performance_indexes.sql` |
+| Docker | `Dockerfile`, `docker-compose.app.yml`, `docker.env.example`, `.dockerignore` |
+| Tests and CI | `tests/api.test.mjs`, `package.json`, `.github/workflows/ci.yml` |
+| Load test | `performance/dide_load_test.jmx`, `run_jmeter.sh`, `seed_events.sql`, `RESULTS.md`, `jmeter_comparison.png` |
+| Documentation | DiDE's own `README.md` – leftover merge-conflict markers (`<<<<<<< HEAD`) removed, new sections *Viewport Loading and Spatial Indexes*, *Docker*, *Tests and CI*, new `VIEWPORT_LOADING` variable |
+
+The change is backwards compatible: without the new `bbox`/`max` parameters `/api/events_all` returns exactly what it
+returned before, and viewport loading can be switched off with `VIEWPORT_LOADING=false`. The pull request description
+explains the problem, the changes and the measured results, and links the live demo and this report.
+
+**Problem met and fixed – secret scanning.** The DiDE repository runs **GitGuardian** on pull requests. The first
+version of the pull request failed it with *"3 secrets uncovered"*: the example `EMAIL_ENCRYPTION_KEY` (copied from
+DiDE's own README) in `docker.env.example`, and the default database password `postgres` in the CI workflow and in
+`docker-compose.app.yml`. None of them protected anything real (the live deployment uses its own random values,
+see Task 5), but a contribution should not teach users to run with published secrets. I fixed it by:
+
+* leaving the secrets empty in `docker.env.example` and reading the database password only from `docker.env`
+  (`--env-file docker.env`), without a default value;
+* letting the CI database run without a password (`POSTGRES_HOST_AUTH_METHOD: trust`, only inside the throwaway
+  CI container) and generating `JWT_SECRET` / `EMAIL_ENCRYPTION_KEY` with `openssl rand` on every run (masked in the log).
+
+Because GitGuardian scans every commit of a pull request, adding a "fix" commit would not have been enough; I
+amended the single commit and force-pushed the branch. After that the check passed and the pull request shows
+**"All checks have passed – No conflicts with base branch"**. The same changes were applied to this report branch.
+
+![Pull request #2 – description](images/ss/pull_request.png)
+
+| GitGuardian on the first version | GitGuardian after the fix |
+|---|---|
+| ![](images/ss/pr_gitguardian_failed.png) | ![](images/ss/pr_checks_passed.png) |
 
 ---
 

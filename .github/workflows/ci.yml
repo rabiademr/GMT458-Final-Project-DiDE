@@ -25,7 +25,7 @@ jobs:
         image: postgis/postgis:16-3.4
         env:
           POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust   # throwaway CI database, no password
           POSTGRES_DB: dide_db
         ports: ['5432:5432']
         options: >-
@@ -35,11 +35,8 @@ jobs:
       PGHOST: localhost
       PGPORT: 5432
       PGUSER: postgres
-      PGPASSWORD: postgres
       PGDATABASE: dide_db
       PORT: 3000
-      JWT_SECRET: ci-only-secret
-      EMAIL_ENCRYPTION_KEY: cbd22be5476baa21cd11402858bfdde4699d022d90ad83b9246f5f9936fd341e
       CASE_STUDY: Milano
       OSRM_AUTOSTART: 'false'
       DEFAULT_LANG: EN
@@ -52,6 +49,14 @@ jobs:
       LICENSE_SUPERVISOR: expert_license.txt
     steps:
       - uses: actions/checkout@v4
+
+      - name: Generate throwaway secrets for this run
+        run: |
+          for v in JWT_SECRET EMAIL_ENCRYPTION_KEY; do
+            val=$(openssl rand -hex 32)
+            echo "::add-mask::$val"
+            echo "$v=$val" >> "$GITHUB_ENV"
+          done
 
       - uses: actions/setup-node@v4
         with:
