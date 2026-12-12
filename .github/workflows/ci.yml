@@ -1,7 +1,8 @@
 # CI/CD for DiDE (GMT458 final project)
 #  1. test   – starts PostGIS + the app, seeds synthetic events and runs the API tests
 #  2. docker – builds the Docker image; on main it is also published to GitHub Container Registry
-#  3. deploy – on main, asks Render to deploy the new version (needs the RENDER_DEPLOY_HOOK_URL secret)
+#  3. deploy – after the tests and the image build pass, asks Render to deploy the new version
+#     (Render auto-deploy is off; needs the RENDER_DEPLOY_HOOK_URL repository secret)
 name: CI/CD
 
 on:
@@ -109,7 +110,10 @@ jobs:
   deploy:
     name: Deploy to Render
     needs: docker
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    # Render is set to deploy the contribution branch, so deploy from it as well as from main
+    if: >-
+      github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+      || github.ref == 'refs/heads/2210674008-spatial-index-bbox')
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Render deploy hook
