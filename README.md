@@ -250,6 +250,30 @@ Full tables: [`performance/RESULTS.md`](performance/RESULTS.md) · raw data: [`p
 |---|---|---|
 | ![](images/ss/jmeter_before_terminal.png) | ![](images/ss/jmeter_after_terminal.png) | ![](images/ss/jmeter_after_viewport_terminal.png) |
 
+### Test on the deployed site (HTTPS, Render + Neon)
+The same test plan was run against **https://dide-rabia.onrender.com** with only the new map request
+(`INCLUDE_ALL=false`) and a light load, because the free Render instance is very small (0.1 CPU, 512 MB) – the old
+27.5 MB request under load could take the public site down, so it was not repeated there.
+
+```bash
+PROTOCOL=https HOST=dide-rabia.onrender.com PORT=443 USERS="10 20" LOOPS=5 INCLUDE_ALL=false \
+  bash performance/run_jmeter.sh live_viewport
+```
+
+| Users | Requests | Mean | Median | p95 | Throughput | Errors |
+|---|---|---|---|---|---|---|
+| 10 | 50 | 914 ms | 608 ms | 2,887 ms | 5.6 /s | **0 %** |
+| 20 | 100 | 1,915 ms | 1,641 ms | 6,091 ms | 6.4 /s | **0 %** |
+
+![JMeter against the live site](images/ss/jmeter_live_site_terminal.png)
+
+* The deployed site served every request without an error.
+* Times are much higher than on the laptop (16 ms) for reasons outside the code: every request travels over the
+  internet and HTTPS (the fastest one still took ~180–300 ms), the database is a separate service (Neon) reached over
+  the network, and the free instance has a tenth of a CPU. Throughput stays at about 6 requests/s from 10 to 20 users,
+  so the CPU limit of the free plan is the bottleneck – a paid instance would be needed for many simultaneous users.
+* Dashboards: `performance/results/live_viewport_10u_html/` and `…_20u_html/`.
+
 ### Browser side – Safari Web Inspector
 JMeter measures the server. The original complaint, however, was the **browser** freezing. I measured the same
 page in Safari's Web Inspector (Network tab, cache disabled, 50,000 events). Both cases use the *same code*:
