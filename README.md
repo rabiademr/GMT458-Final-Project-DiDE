@@ -508,7 +508,42 @@ A report of at most one page, **written by the student**: how AI was used, what 
 errors occurred and how they were fixed (5 %), including the prompts.
 
 ### What I did
-⏳ _To be written by Rabia Demir._
+#### How I Used AI
+
+During this project, I used Claude as an AI assistant to understand the existing code, identify problems, develop new features, improve application performance, and solve technical errors. I also used AI to understand the assignment requirements, configure the development environment, and organize the project documentation.
+
+My role was to define the objectives, evaluate suggestions, test the implemented solutions, and decide which improvements were necessary. I did not simply accept every AI-generated solution. For example, after implementing the bounding box filter, I noticed that the browser still froze when zooming out. I reported this problem and continued testing until the application worked smoothly. I also regularly compared the completed work with the assignment requirements to identify missing components.
+
+#### What I Learned
+
+- **Performance measurement:** An application should not be considered faster based only on visual observations. Performance improvements should be supported by measurable test results and comparisons.
+- **Iterative problem-solving:** The first solution may not completely solve a problem. Testing, identifying remaining issues, and improving the solution are important parts of software development.
+- **Security and AI verification:** Database passwords, access tokens, and other sensitive information must be managed securely. AI-generated code and recommendations should always be reviewed and tested before being accepted.
+
+#### Errors and How They Were Fixed
+
+| Error | Cause | Fix |
+|---|---|---|
+| AMD64 compatibility issue | Environment incompatibility | Switched to a multi-architecture PostGIS image that runs natively on Apple Silicon. |
+| Browser freezing | Excessive data processing | The initial bounding box solution was further improved and tested. |
+| Incorrect Neon connection address | Configuration error | The database connection address was corrected. |
+| Exposed credentials | Security issue | The Neon database password was reset, and the exposed GitHub token was revoked and replaced. |
+| JMeter did not run | Missing PATH configuration and hidden errors | PATH configuration and script error handling were corrected. |
+| Cancelled GitHub Actions runs | Concurrency configuration | Confirmed as expected behavior rather than a workflow failure. |
+
+AI suggestions were not always sufficient. The bounding box implementation initially failed to eliminate browser freezing completely. This was identified through manual testing and addressed through further improvements.
+
+#### My Prompts (Selection)
+
+- “Analyze the assignment guidelines and explain each requirement step by step. Identify what I need to implement and submit.”
+- “Identify a meaningful weakness in the existing application and suggest an improvement that provides real benefits rather than only visual changes.”
+- “The browser still freezes when I zoom out, even after implementing the bounding box filter. Investigate why the initial solution was insufficient.”
+- “Review each assignment requirement and compare it with what we have implemented. Identify missing or incomplete components before submission.”
+- “Review the entire project and identify additional improvements in performance, usability, installation, and reliability that could make the project stand out.”
+
+Most other interactions involved terminal or browser screenshots accompanied by short questions about errors, installation steps, and test results.
+
+*AI assistance was also used to draft and refine the English wording of this reflection. The selected prompts were translated and rephrased from my original Turkish interactions for clarity.*
 
 ---
 
