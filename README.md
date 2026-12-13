@@ -468,6 +468,10 @@ first deploy (`5fafecf`) was started manually from the dashboard:
 **Problem met and fixed:** the first local run of the pipeline steps failed because DiDE refuses to start
 without the `restrictGNSS` setting; the variable was added to the workflow.
 
+A `concurrency` group makes sure that only the newest run of a branch continues: when I push twice within a
+minute, the older run is **cancelled** (grey icon in the run list, e.g. #14 and #15), so an outdated version can
+never be deployed after a newer one.
+
 The same workflow is part of the pull request (Task 8), so it also runs for the clean branch
 `2210674008-viewport-loading`; all its runs are green as well.
 

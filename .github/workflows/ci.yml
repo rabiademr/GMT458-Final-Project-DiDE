@@ -1,6 +1,6 @@
 # CI/CD for DiDE (GMT458 final project)
 #  1. test   – starts PostGIS + the app, seeds synthetic events and runs the API tests
-#  2. docker – builds the Docker image; on main it is also published to GitHub Container Registry
+#  2. docker – builds the Docker image; on the default branch it is also published (amd64 + arm64) to GitHub Container Registry
 #  3. deploy – after the tests and the image build pass, asks Render to deploy the new version
 #     (Render auto-deploy is off; needs the RENDER_DEPLOY_HOOK_URL repository secret)
 name: CI/CD
