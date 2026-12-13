@@ -291,7 +291,14 @@ cd GMT458-Final-Project-DiDE
 ```
 `setup-docker.sh` creates `docker.env` with random secrets on the first run, starts PostGIS and the app and waits
 until both are healthy. Without `--pull` it builds the image from the source; without `--seed` the database only
-contains the example users. The manual steps it performs are:
+contains the example users.
+
+Tested like a peer would: a fresh clone into a new folder, then the single command – `docker.env` was created,
+the image was pulled, both containers became healthy and the 50,000 events were loaded in about one minute:
+
+![setup-docker.sh on a fresh clone](images/ss/setup_docker_fresh_clone.png)
+
+The manual steps it performs are:
 
 **Option A – ready-made image (no build):**
 ```bash
