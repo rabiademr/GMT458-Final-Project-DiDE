@@ -9,15 +9,57 @@
 > The original DiDE documentation (installation, environment variables, WFS, etc.) has been moved to
 > [`docs/DiDE_README.md`](docs/DiDE_README.md). This README is the final report of the assignment.
 
+### Summary
+
+| | |
+|---|---|
+| **Problem** | DiDE's map downloaded *every* event at once. With 50,000 events one request was 27.5 MB, the browser froze and crashed, and with 40 users the server answered in 9.4 s on average with 3.5 % errors. |
+| **Contribution** | Viewport (bounding-box) loading, server-side grid clustering with PostGIS `ST_SnapToGrid`, and four new indexes – backwards compatible, can be switched off. |
+| **Result** | Map request 27.5 MB → 0.59 MB · mean response 9,372 ms → 11 ms · throughput 2.0 → 40.8 requests/s · errors 3.5 % → 0 % (JMeter, 40 users). The nearby-records query uses an index for the first time (28.6 ms → 0.01 ms). |
+| **Delivered** | [Live site with HTTPS](https://dide-rabia.onrender.com) · [public Docker image](https://github.com/users/rabiademr/packages/container/package/dide-app) · CI/CD pipeline (tests → image → deploy) · [pull request #2](https://github.com/banbar/GMT458-Final-Project-DiDE/pull/2) with all checks passing |
+
+### Contents
+1. [Task 1 – Fork and repository](#task-1--fork-and-repository)
+2. [Task 2 – The contribution](#task-2--the-contribution)
+3. [Task 3 – Performance testing with JMeter](#task-3--performance-testing-with-jmeter)
+4. [Task 4 – Docker](#task-4--docker)
+5. [Task 5 – Deployment and SSL](#task-5--deployment-and-ssl)
+6. [Task 6 – CI/CD with GitHub Actions](#task-6--cicd-with-github-actions)
+7. [Task 7 – Use of AI](#task-7--use-of-ai)
+8. [Task 8 – Pull request](#task-8--pull-request)
+9. [References](#references)
+
 ---
 
-## Repository structure
+## Task 1 – Fork and repository
+
+### What the assignment asks
+Fork the repository and develop in the own fork. The README is the final report; folders are used to keep the
+repository organised and screenshots are saved under `/images/ss`.
+
+### What I did
+* Forked [banbar/GMT458-Final-Project-DiDE](https://github.com/banbar/GMT458-Final-Project-DiDE) to
+  [rabiademr/GMT458-Final-Project-DiDE](https://github.com/rabiademr/GMT458-Final-Project-DiDE).
+* All work is on branches that start with my student ID:
+
+  | Branch | Purpose |
+  |---|---|
+  | `2210674008-spatial-index-bbox` | working branch and **this report** – set as the fork's default branch, so the report opens first; deployed to Render |
+  | `2210674008-viewport-loading` | clean branch with only the contribution, used for the pull request (Task 8) |
+
+* The original DiDE README had leftover merge-conflict markers (`<<<<<<< HEAD`); it was cleaned and moved to
+  `docs/DiDE_README.md`, and this report replaced it.
+* Screenshots are in `images/ss/` (compressed to 1,600 px width so that GitHub displays them quickly); performance
+  material is in `performance/`, tests in `tests/`, the pipeline in `.github/workflows/`.
+
+### Repository structure
 
 ```
 ├── README.md                     ← this report
 ├── Dockerfile                    ← Task 4: image of the web application
 ├── docker-compose.app.yml        ← Task 4: application + PostGIS in one command
 ├── docker.env.example            ← Task 4: settings for Docker (copy to docker.env)
+├── setup-docker.sh               ← Task 4: one-command start (creates docker.env with random secrets)
 ├── .github/workflows/ci.yml      ← Task 6: CI/CD pipeline
 ├── tests/api.test.mjs            ← Task 6: API tests run by the pipeline
 ├── docs/
@@ -27,6 +69,7 @@
 │   ├── dide_load_test.jmx        ← JMeter test plan
 │   ├── run_jmeter.sh             ← runs the plan for 10 / 20 / 40 users
 │   ├── seed_events.sql           ← 50,000 synthetic events for the tests
+│   ├── index_benchmark.sql       ← Task 2: query times with / without the indexes
 │   ├── RESULTS.md                ← detailed results
 │   ├── jmeter_comparison.png     ← before / after chart
 │   └── results/                  ← raw .jtl files, JMeter HTML dashboards, summary.csv
@@ -102,8 +145,29 @@ and at street level the real markers appear.
 * `event_geog_gix` – GiST index on `(geom::geography)` for the nearby search
 * `event_event_type_idx`, `event_created_by_id_idx` – B-tree indexes for joins and owner filters
 
-With the index, the street-level map query uses `Bitmap Index Scan on event_active_geom_gix` and runs in
-about **2 ms** (`EXPLAIN ANALYZE`).
+**Measured effect of the indexes alone** – [`performance/index_benchmark.sql`](performance/index_benchmark.sql)
+runs the same three queries with my indexes, with only the index of the original DiDE (`event_geom_gix`) and with
+no spatial index at all (indexes are dropped inside a transaction that is rolled back, so the database is not
+changed). Median of 7 runs, `EXPLAIN ANALYZE`, 50,000 events, Docker on the MacBook Air:
+
+| Query | No spatial index | Original DiDE | With my indexes |
+|---|---|---|---|
+| Q1 map, street view (`geom && bbox`) | 3.79 ms – Seq Scan | 0.24 ms – Bitmap Index Scan `event_geom_gix` | 0.23 ms – Bitmap Index Scan `event_active_geom_gix` |
+| Q2 nearby records, 100 m (`ST_DWithin` on geography) | 29.35 ms – Seq Scan | 28.57 ms – **Seq Scan** | **0.01 ms** – Index Scan `event_geog_gix` |
+| Q3 city view, grid clusters (`ST_SnapToGrid`) | 14.26 ms – Seq Scan | 14.09 ms – Seq Scan | 13.66 ms – Seq Scan |
+
+![Index benchmark](images/ss/index_benchmark.png)
+
+What the numbers show:
+* **Q2 is the real index gain.** `ST_DWithin(geom::geography, …)` works on a *geography* expression, so the original
+  index on the *geometry* column cannot be used and PostgreSQL reads all 50,000 rows. The new expression index
+  `event_geog_gix` makes the query more than **1,000 times faster** (28.6 ms → about 0.01 ms).
+* **Q1:** the original GiST index already serves the bounding-box filter; my partial index is not measurably faster.
+  The large improvement of the map (Task 3) therefore comes from *using* the index at all – the original endpoint had
+  no spatial filter and always read every row – not from the new partial index. Without any spatial index the
+  same query would be 16 times slower.
+* **Q3:** a city-wide view covers all events, so no index can reduce the work (the planner correctly chooses a
+  sequential scan). Here the gain of clustering is the response size: 289 cells instead of 50,000 points.
 
 **Backwards compatibility.** Without `bbox`/`max` the endpoint behaves exactly as before, so other callers
 (admin tables, QField sync, exports) are not affected. Viewport loading can be switched off with
@@ -219,6 +283,16 @@ its database had to be installed by hand. I added:
   **`ghcr.io/rabiademr/dide-app:latest`** (tagged with the commit SHA as well).
 
 ### How to run (peers / instructor)
+**Quickest – one command** (needs only Docker and Git; Windows: use Git Bash or WSL):
+```bash
+git clone https://github.com/rabiademr/GMT458-Final-Project-DiDE.git
+cd GMT458-Final-Project-DiDE
+./setup-docker.sh --pull --seed     # ready-made image + 50,000 test events → http://localhost:3000
+```
+`setup-docker.sh` creates `docker.env` with random secrets on the first run, starts PostGIS and the app and waits
+until both are healthy. Without `--pull` it builds the image from the source; without `--seed` the database only
+contains the example users. The manual steps it performs are:
+
 **Option A – ready-made image (no build):**
 ```bash
 git clone https://github.com/rabiademr/GMT458-Final-Project-DiDE.git
