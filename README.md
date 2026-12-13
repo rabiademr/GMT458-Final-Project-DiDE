@@ -250,6 +250,31 @@ Full tables: [`performance/RESULTS.md`](performance/RESULTS.md) · raw data: [`p
 |---|---|---|
 | ![](images/ss/jmeter_before_terminal.png) | ![](images/ss/jmeter_after_terminal.png) | ![](images/ss/jmeter_after_viewport_terminal.png) |
 
+### Browser side – Safari Web Inspector
+JMeter measures the server. The original complaint, however, was the **browser** freezing. I measured the same
+page in Safari's Web Inspector (Network tab, cache disabled, 50,000 events). Both cases use the *same code*:
+the old behaviour is switched on with `VIEWPORT_LOADING=false` in `docker.env`.
+
+| Map data (`/api/events_all` requests) | Old map (`VIEWPORT_LOADING=false`) | New map (viewport + clusters) |
+|---|---|---|
+| Requests | 1 | 2 (city clusters, then street view after locating the user) |
+| Data the browser has to parse | **27.5 MB** | **26.8 KB** (about 1,000 × less) |
+| Transferred (gzip) | 1.67 MB | 6.2 KB |
+| Server time | 392 ms | 41.8 ms + 11.5 ms |
+| What happened | the page froze while drawing 50,000 markers, then Safari showed *"This webpage was reloaded because a problem occurred"* | map ready immediately, smooth panning and zooming |
+
+Note: Safari's *load* time (≈ 380–400 ms in both cases) does not show the problem – the browser receives the
+data quickly and freezes **afterwards**, while it turns 27.5 MB of JSON into 50,000 markers. The amount of data
+the browser has to process is therefore the meaningful number.
+
+| Old map: page frozen, map tiles never finish | Old map: Safari reloads the crashed page |
+|---|---|
+| ![](images/ss/browser_network_before_frozen.png) | ![](images/ss/browser_network_before_crash.png) |
+
+| New map: the whole page | New map: only the map data requests |
+|---|---|
+| ![](images/ss/browser_network_after_total.png) | ![](images/ss/browser_network_after_events.png) |
+
 ### How to repeat the test
 ```bash
 docker compose --env-file docker.env -f docker-compose.app.yml up -d --build

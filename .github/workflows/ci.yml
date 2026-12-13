@@ -48,7 +48,7 @@ jobs:
       LICENSE_EXPERT: expert_license.txt
       LICENSE_SUPERVISOR: expert_license.txt
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Generate throwaway secrets for this run
         run: |
@@ -58,7 +58,7 @@ jobs:
             echo "$v=$val" >> "$GITHUB_ENV"
           done
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -97,7 +97,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build the image
         run: docker build -t dide-app:ci .
