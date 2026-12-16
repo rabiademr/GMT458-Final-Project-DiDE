@@ -8359,7 +8359,28 @@ async function refreshAdminUsers(){
   }
 }
 
+/* GMT458: the supervisor's "Olaylar" table and the regions tab need the full event list.
+   It used to be downloaded on every login and after every change (twice at login, also for
+   normal users), which froze or crashed the browser with 50,000 events. Now it is fetched
+   only while one of those tabs is on screen; otherwise it is just marked as stale and
+   loaded when the tab is opened. */
+let __adminEventsStale = true;
+function adminEventsTabVisible(){
+  if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'supervisor')) return false;
+  if (document.body.classList.contains('supervisor-mode-form')) return false;   // supervisor is on the map view
+  return ['events-tab', 'regions-tab'].some(id => {
+    const el = qs('#' + id);
+    return !!(el && el.classList.contains('active'));
+  });
+}
+function refreshAdminEventsIfStale(){
+  const empty = !(tableStates.events && Array.isArray(tableStates.events.data) && tableStates.events.data.length);
+  if (__adminEventsStale || empty) refreshAdminEvents();
+}
+
 async function refreshAdminEvents(){
+  if (!adminEventsTabVisible()) { __adminEventsStale = true; return; }
+  __adminEventsStale = false;
   try {
     const r = await fetch('/api/events_all');
     if (!r.ok) throw 0;
@@ -9752,6 +9773,8 @@ function initTabs() {
       btn.classList.add('active');
       const targetContent = qs(`#${targetTab}`);
       if (targetContent) targetContent.classList.add('active');
+      // GMT458: load the full event list only when a tab that shows it is opened
+      if (targetTab === 'events-tab' || targetTab === 'regions-tab') setTimeout(refreshAdminEventsIfStale, 0);
 
       // Full reset of region state when switching away from regions tab
       if (targetTab !== 'regions-tab') {
@@ -11667,7 +11690,7 @@ function normalizeUploadUrl(u){
    Turned off with VIEWPORT_LOADING=false in .env (then all events are loaded as before). */
 const __viewport = { lastOpts: {}, loadedBounds: null, loadedZoom: null, seq: 0, timer: null, wired: false, clusterLayer: null };
 // More events than this in the view → the server sends grid clusters instead of points
-const VIEWPORT_MAX_POINTS = 2000;
+const VIEWPORT_MAX_POINTS = 500;   // was 2000: with dense data ~500 markers covered the whole screen
 
 // Draws the server's grid clusters (one labelled circle per cell). Clicking zooms in.
 function renderViewportClusters(cells) {
@@ -14004,6 +14027,7 @@ function setSupervisorMode(mode) {
     show(olayCard);
     
     setTimeout(async () => {
+      try { refreshAdminEventsIfStale(); } catch (e) {}   // GMT458: see refreshAdminEvents
       try {
         ensureEventsMap(); 
         ensureEventsExportControl(); 

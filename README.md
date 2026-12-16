@@ -132,7 +132,7 @@ I changed DiDE so that **the map only asks for what it can show**, and the datab
 **b) Server-side grid clustering – `index.js`, `public/app.js`**
 Viewport loading alone is not enough when the user zooms out to the whole city: the view again contains
 every event. With the new `?max=N` parameter, if the view contains more than `N` events
-(the map uses 2,000), PostGIS aggregates them with `ST_SnapToGrid` into a 16 × 16 grid and the API returns
+(the map uses 500), PostGIS aggregates them with `ST_SnapToGrid` into a 16 × 16 grid and the API returns
 one record per cell (`count`, mean position). The map draws these as numbered circles; clicking one zooms in,
 and at street level the real markers appear.
 
@@ -169,8 +169,35 @@ What the numbers show:
 * **Q3:** a city-wide view covers all events, so no index can reduce the work (the planner correctly chooses a
   sequential scan). Here the gain of clustering is the response size: 289 cells instead of 50,000 points.
 
+**d) Supervisor panel – `public/app.js`**
+Testing with a supervisor account (2FA) showed a second problem that the public map hid. The supervisor's
+*Events* table and the regions tab need the full list, but the page downloaded it (about 27 MB for 50,000 events)
+**twice at every login** – also for normal users – and again after every change, for example after adding an
+event type. Safari froze and finally crashed ("This webpage was reloaded because a problem occurred").
+* The full list is now requested only while the *Events* or the regions tab is open; in every other case it is
+  only marked as stale and loaded when the tab is opened. Login, the map and adding event types no longer
+  download all events.
+* With very dense data, a zoom level with up to 2,000 events still drew 2,000 markers that covered the whole
+  screen. The clustering limit of the map is now 500, so single markers appear only when they can be told apart.
+
+**e) Test with supervisor-defined event types**
+The load-test data originally used a single type (`Yük testi`). To test the map the way it is meant to be used, I
+created a supervisor account with two-factor authentication
+([`docs/initial_setup/add_supervisor.sh`](docs/initial_setup/add_supervisor.sh) – the password is asked hidden and
+the 2FA key is shown only as a QR code, nothing is written to a file) and defined five event types in the admin
+panel. [`performance/distribute_event_types.sql`](performance/distribute_event_types.sql) then spreads the 50,000
+test events evenly over these types (only rows marked `LOADTEST` are changed).
+
+| Event types defined by the supervisor | 10,000 test events per type |
+|---|---|
+| ![Event types](images/ss/admin_event_types.png) | ![Distribution](images/ss/event_types_distributed.png) |
+
+| Water pollution | Noise pollution | Air pollution |
+|---|---|---|
+| ![Water](images/ss/map_event_type_water.png) | ![Noise](images/ss/map_event_type_noise.png) | ![Air](images/ss/map_event_type_air.png) |
+
 **Backwards compatibility.** Without `bbox`/`max` the endpoint behaves exactly as before, so other callers
-(admin tables, QField sync, exports) are not affected. Viewport loading can be switched off with
+(QField sync, exports, the admin *Events* table when it is opened) are not affected. Viewport loading can be switched off with
 `VIEWPORT_LOADING=false` in `.env`.
 
 #### 2.3 Why this contribution – literature
