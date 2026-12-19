@@ -22,8 +22,8 @@ at once, clusters show how many reports of which type are where, and zooming in 
 | | |
 |---|---|
 | **Problem** | DiDE's map downloaded *every* event at once. With 50,000 events one request was 27.5 MB, the browser froze and crashed, and with 40 users the server answered in 9.4 s on average with 3.5 % errors. |
-| **Contribution** | Viewport (bounding-box) loading, server-side grid clustering with PostGIS `ST_SnapToGrid` (with the event-type mix of every cluster), and four new indexes – backwards compatible, can be switched off. Tested with a 2FA supervisor and supervisor-defined event types, which also revealed and fixed a crash of the supervisor panel. |
-| **Result** | Map request 27.5 MB → 0.59 MB · mean response 9,372 ms → 11 ms · throughput 2.0 → 40.8 requests/s · errors 3.5 % → 0 % (JMeter, 40 users). The nearby-records query uses an index for the first time (28.6 ms → 0.01 ms). |
+| **Contribution** | Viewport (bounding-box) loading, server-side grid clustering with PostGIS `ST_SnapToGrid` (with the event-type mix of every cluster), map filters by event type, photo/video and date that work on all events, and five new indexes – backwards compatible, can be switched off. Tested with a 2FA supervisor and supervisor-defined event types, which also revealed and fixed a crash of the supervisor panel. |
+| **Result** | Map request 27.5 MB → 0.59 MB · mean response 9,372 ms → 11 ms · throughput 2.0 → 40.8 requests/s · errors 3.5 % → 0 % (JMeter, 40 users). The nearby-records query uses an index for the first time (30.2 ms → 0.02 ms). |
 | **Delivered** | [Live site with HTTPS](https://dide-rabia.onrender.com) · [public Docker image](https://github.com/users/rabiademr/packages/container/package/dide-app) · CI/CD pipeline (tests → image → deploy) · [pull request #2](https://github.com/banbar/GMT458-Final-Project-DiDE/pull/2) with all checks passing |
 
 ### Contents
@@ -152,30 +152,34 @@ and at street level the real markers appear.
 * `event_active_geom_gix` – partial GiST index on `geom` for active events (matches the map query)
 * `event_geog_gix` – GiST index on `(geom::geography)` for the nearby search
 * `event_event_type_idx`, `event_created_by_id_idx` – B-tree indexes for joins and owner filters
+* `event_created_at_idx` – B-tree index for the date filter of the map (section g)
 
 **Measured effect of the indexes alone** – [`performance/index_benchmark.sql`](performance/index_benchmark.sql)
-runs the same three queries with my indexes, with only the index of the original DiDE (`event_geom_gix`) and with
+runs the same four queries with my indexes, with only the index of the original DiDE (`event_geom_gix`) and with
 no spatial index at all (indexes are dropped inside a transaction that is rolled back, so the database is not
 changed). Median of 7 runs, `EXPLAIN ANALYZE`, 50,000 events, Docker on the MacBook Air:
 
 | Query | No spatial index | Original DiDE | With my indexes |
 |---|---|---|---|
-| Q1 map, street view (`geom && bbox`) | 3.79 ms – Seq Scan | 0.24 ms – Bitmap Index Scan `event_geom_gix` | 0.23 ms – Bitmap Index Scan `event_active_geom_gix` |
-| Q2 nearby records, 100 m (`ST_DWithin` on geography) | 29.35 ms – Seq Scan | 28.57 ms – **Seq Scan** | **0.01 ms** – Index Scan `event_geog_gix` |
-| Q3 city view, grid clusters (`ST_SnapToGrid`) | 14.26 ms – Seq Scan | 14.09 ms – Seq Scan | 13.66 ms – Seq Scan |
+| Q1 map, street view (`geom && bbox`) | 4.18 ms – Seq Scan | 0.26 ms – Bitmap Index Scan `event_geom_gix` | 0.30 ms – Bitmap Index Scan `event_active_geom_gix` |
+| Q2 nearby records, 100 m (`ST_DWithin` on geography) | 30.54 ms – Seq Scan | 30.16 ms – **Seq Scan** | **0.02 ms** – Index Scan `event_geog_gix` |
+| Q3 city view, grid clusters (`ST_SnapToGrid`) | 13.86 ms – Seq Scan | 14.31 ms – Seq Scan | 13.43 ms – Seq Scan |
+| Q4 city view, last 30 days (`?days=30`, section g) | 7.05 ms – Seq Scan | 6.94 ms – Seq Scan | **1.15 ms** – Bitmap Index Scan `event_created_at_idx` |
 
 ![Index benchmark](images/ss/index_benchmark.png)
 
 What the numbers show:
 * **Q2 is the real index gain.** `ST_DWithin(geom::geography, …)` works on a *geography* expression, so the original
   index on the *geometry* column cannot be used and PostgreSQL reads all 50,000 rows. The new expression index
-  `event_geog_gix` makes the query more than **1,000 times faster** (28.6 ms → about 0.01 ms).
+  `event_geog_gix` makes the query more than **1,000 times faster** (30.2 ms → about 0.02 ms).
 * **Q1:** the original GiST index already serves the bounding-box filter; my partial index is not measurably faster.
   The large improvement of the map (Task 3) therefore comes from *using* the index at all – the original endpoint had
   no spatial filter and always read every row – not from the new partial index. Without any spatial index the
   same query would be 16 times slower.
 * **Q3:** a city-wide view covers all events, so no index can reduce the work (the planner correctly chooses a
   sequential scan). Here the gain of clustering is the response size: 289 cells instead of 50,000 points.
+* **Q4:** with the date filter only about 6 % of the events qualify, so the new `event_created_at_idx` is used and
+  the city view with "last 30 days" becomes **6 times faster** (6.9 ms → 1.2 ms).
 
 **d) Supervisor panel – `public/app.js`**
 Testing with a supervisor account (2FA) showed a second problem that the public map hid. The supervisor's
@@ -221,6 +225,37 @@ without downloading the individual events.
 | City level | District level |
 |---|---|
 | ![Clusters with event-type ring and counts](images/ss/clusters_event_types.png) | ![Closer view](images/ss/clusters_event_types_zoom.png) |
+
+**g) Filters that work on all events – `index.js`, `public/app.js`**
+*Why:* a supervisor rarely wants to see everything at once. Typical questions are "where are the water-pollution
+reports?", "which reports come with a photo, i.e. with evidence?" or "what is new this month?". The original DiDE
+can only hide markers that are already in the browser. With viewport loading the browser no longer holds all events,
+so such a filter would only see the current screen – the question needs an answer for the whole city.
+
+*What I added:* a **Filter** button on the map (top right, Turkish/English) with three filters:
+* **Event type** – one or more of the types the supervisor defined (with the same colours as the cluster rings);
+* **Photo / video** – only reports with a photo, with a video, or with either;
+* **Date** – last 7 days, last 30 days, last year or all time.
+
+The filters are new parameters of the same endpoint (`?types=3,5&media=photo&days=30`) and are applied inside the
+PostGIS query together with the bounding box and the clustering, so the numbers on the clusters always count **all**
+matching events of the city. Values are validated (a list of ids, a fixed word, an integer); anything else is rejected
+with HTTP 400. The date filter has its own index (`event_created_at_idx`, query Q4 above: 6 times faster).
+
+*What it gives the users:*
+* **Supervisors** find what they need without zooming through the whole city: e.g. *water pollution + with photo +
+  last 30 days* leaves a few dozen reports that can be checked and passed on to the responsible office.
+* **Reports with evidence** (photo or video) can be handled first; the filter shows where they are.
+* **New problems** are separated from old ones, so a supervisor sees what changed since the last check.
+* It stays fast: every filter change asks the server only for the visible area, as before.
+
+For the test, [`performance/add_test_photos.sql`](performance/add_test_photos.sql) gives every 7th synthetic
+event a placeholder photo that is clearly marked "TEST PHOTO – synthetic load-test data"
+(`public/uploads/loadtest_sample.jpg`).
+
+| Filter: photo only (one report in seven) | Filter: water pollution + photo + last 30 days |
+|---|---|
+| ![Photo filter](images/ss/filter_photo_only.png) | ![Three filters](images/ss/filter_three_filters.png) |
 
 **Backwards compatibility.** Without `bbox`/`max` the endpoint behaves exactly as before, so other callers
 (QField sync, exports, the admin *Events* table when it is opened) are not affected. Viewport loading can be switched off with
@@ -513,10 +548,11 @@ hosted project.
 ### What I did
 The original project had no automated tests (`npm test` only printed "No tests specified").
 
-* **Tests – [`tests/api.test.mjs`](tests/api.test.mjs)**: 8 integration tests with Node's built-in test runner
+* **Tests – [`tests/api.test.mjs`](tests/api.test.mjs)**: 11 integration tests with Node's built-in test runner
   (no extra packages). They check that the endpoint without `bbox` still returns every event, that a bbox
   returns exactly the same events as filtering the full list by hand, that wrong `bbox`/`max` values return
-  400, and that cluster counts add up to the total. `npm test` runs them.
+  400, that cluster counts (and the event-type counts inside every cluster) add up to the total, that the date
+  filter returns only recent events and that invalid filter values return 400. `npm test` runs them.
 * **Pipeline – [`.github/workflows/ci.yml`](.github/workflows/ci.yml)**, on every push and pull request:
   1. **API tests** – starts a PostGIS service, creates the schema, seeds 3,000 events, starts the app and runs `npm test`.
      No secret is stored in the workflow: `JWT_SECRET` and `EMAIL_ENCRYPTION_KEY` are random values generated for each
