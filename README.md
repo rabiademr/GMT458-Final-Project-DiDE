@@ -200,6 +200,20 @@ test events evenly over these types (only rows marked `LOADTEST` are changed).
 |---|---|---|
 | ![Water](images/ss/map_event_type_water.png) | ![Noise](images/ss/map_event_type_noise.png) | ![Air](images/ss/map_event_type_air.png) |
 
+**f) Event types inside the clusters – `index.js`, `public/app.js`**
+A plain number on a cluster says *how many* reports there are, but not *what* they are about. The cluster query now
+also counts the events of every event type in each grid cell (one more `GROUP BY` level in the same PostGIS query,
+returned as a small JSON list per cell). The map shows this in two ways:
+* a coloured ring around every cluster – one slice per event type, sized by its share, each type with a fixed colour;
+* on mouse-over, the list of types with their counts (in Turkish or English, following the interface language).
+
+A supervisor can therefore see at city level which problem dominates in which district, without zooming in and
+without downloading the individual events.
+
+| City level | District level |
+|---|---|
+| ![Clusters with event-type ring and counts](images/ss/clusters_event_types.png) | ![Closer view](images/ss/clusters_event_types_zoom.png) |
+
 **Backwards compatibility.** Without `bbox`/`max` the endpoint behaves exactly as before, so other callers
 (QField sync, exports, the admin *Events* table when it is opened) are not affected. Viewport loading can be switched off with
 `VIEWPORT_LOADING=false` in `.env`.
