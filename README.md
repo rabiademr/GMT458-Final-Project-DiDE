@@ -9,12 +9,20 @@
 > The original DiDE documentation (installation, environment variables, WFS, etc.) has been moved to
 > [`docs/DiDE_README.md`](docs/DiDE_README.md). This README is the final report of the assignment.
 
+### In one picture
+
+The same 50,000 reports, the same browser. **Left:** the original DiDE – the page goes black, Safari gives up
+("a problem repeatedly occurred") and the map comes back empty. **Right:** with this contribution – the map opens
+at once, clusters show how many reports of which type are where, and zooming in gives the individual reports.
+
+![Before / after](images/before_after.gif)
+
 ### Summary
 
 | | |
 |---|---|
 | **Problem** | DiDE's map downloaded *every* event at once. With 50,000 events one request was 27.5 MB, the browser froze and crashed, and with 40 users the server answered in 9.4 s on average with 3.5 % errors. |
-| **Contribution** | Viewport (bounding-box) loading, server-side grid clustering with PostGIS `ST_SnapToGrid`, and four new indexes – backwards compatible, can be switched off. |
+| **Contribution** | Viewport (bounding-box) loading, server-side grid clustering with PostGIS `ST_SnapToGrid` (with the event-type mix of every cluster), and four new indexes – backwards compatible, can be switched off. Tested with a 2FA supervisor and supervisor-defined event types, which also revealed and fixed a crash of the supervisor panel. |
 | **Result** | Map request 27.5 MB → 0.59 MB · mean response 9,372 ms → 11 ms · throughput 2.0 → 40.8 requests/s · errors 3.5 % → 0 % (JMeter, 40 users). The nearby-records query uses an index for the first time (28.6 ms → 0.01 ms). |
 | **Delivered** | [Live site with HTTPS](https://dide-rabia.onrender.com) · [public Docker image](https://github.com/users/rabiademr/packages/container/package/dide-app) · CI/CD pipeline (tests → image → deploy) · [pull request #2](https://github.com/banbar/GMT458-Final-Project-DiDE/pull/2) with all checks passing |
 
