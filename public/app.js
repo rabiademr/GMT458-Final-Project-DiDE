@@ -11709,7 +11709,7 @@ function renderViewportClusters(cells) {
       iconSize: [size, size], iconAnchor: [size / 2, size / 2],
     });
     L.marker([c.lat, c.lng], { icon, keyboard: false })
-      .on('click', () => map.setView([c.lat, c.lng], Math.min(map.getZoom() + 2, map.getMaxZoom())))
+      .on('click', () => { map.closePopup(); map.setView([c.lat, c.lng], Math.min(map.getZoom() + 2, map.getMaxZoom())); })
       .addTo(__viewport.clusterLayer);
   });
 }
@@ -11735,6 +11735,9 @@ function viewportQueryBounds() {
 function wireViewportLoading() {
   if (__viewport.wired || !map) return;
   __viewport.wired = true;
+  // Remember the pop-up that is open on THIS map (opening a pop-up pans the map; that pan must not reload)
+  map.on('popupopen', e => { __viewport.popup = e.popup; });
+  map.on('popupclose', e => { if (__viewport.popup === e.popup) __viewport.popup = null; });
   map.on('moveend', () => {
     if (!viewportLoadingEnabled()) return;
     clearTimeout(__viewport.timer);
@@ -11744,7 +11747,11 @@ function wireViewportLoading() {
       if (__viewport.loadedBounds && __viewport.loadedZoom === map.getZoom() &&
           __viewport.loadedBounds.contains(map.getBounds())) return;
       // Do not reload while a pop-up is open (opening a pop-up pans the map and would close it)
-      if (document.querySelector('.leaflet-popup')) return;
+      // Skip only the small pan caused by opening a pop-up on this map. (The old check looked for ANY pop-up
+      // in the page, so a pop-up left open – even off-screen or on another map – stopped all reloads and
+      // the clusters of the previous zoom level stayed on the street-level view.)
+      const pp = __viewport.popup;
+      if (pp && __viewport.loadedZoom === map.getZoom() && map.getBounds().contains(pp.getLatLng())) return;
       loadExistingEvents(__viewport.lastOpts);
     }, 300);
   });

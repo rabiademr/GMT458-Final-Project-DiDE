@@ -126,7 +126,7 @@ I changed DiDE so that **the map only asks for what it can show**, and the datab
   `400 invalid_bbox` with an explanation.
 * The web map sends the visible area plus half a screen of margin, and reloads (debounced 300 ms) only
   when the user pans outside the loaded area or changes the zoom. Pending answers of an older view are
-  discarded, and the map does not reload while a pop-up is open.
+  discarded, and opening a pop-up (which pans the map) does not trigger a reload.
 * The public/private filter for visitors moved from JavaScript into the SQL `WHERE` clause.
 
 **b) Server-side grid clustering – `index.js`, `public/app.js`**
@@ -179,6 +179,10 @@ event type. Safari froze and finally crashed ("This webpage was reloaded because
   download all events.
 * With very dense data, a zoom level with up to 2,000 events still drew 2,000 markers that covered the whole
   screen. The clustering limit of the map is now 500, so single markers appear only when they can be told apart.
+* On the deployed site, clusters of a higher zoom level sometimes stayed on a street-level view. The reason was
+  my own rule "do not reload while a pop-up is open": it looked for *any* pop-up in the page, so one pop-up left
+  open stopped every later reload. Now only the small pan that opening a pop-up causes is skipped, and clicking
+  a cluster closes an open pop-up.
 
 **e) Test with supervisor-defined event types**
 The load-test data originally used a single type (`Yük testi`). To test the map the way it is meant to be used, I

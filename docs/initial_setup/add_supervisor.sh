@@ -16,19 +16,25 @@
 set -euo pipefail
 
 U="${1:?username}"; NAME="${2:?name}"; EMAIL="${3:?email}"; DBURL="${4:-}"
-
-if [ -z "${TOTP_SECRET:-}" ]; then
-  TOTP_SECRET=$(docker exec dide-app node -e "console.log(require('speakeasy').generateSecret({length: 20}).base32)")
-  echo "New 2FA key generated. To reuse it for another database run:  export TOTP_SECRET=$TOTP_SECRET"
+# Clean a pasted connection string: drop surrounding spaces/quotes and a leading "psql ".
+DBURL=$(printf '%s' "$DBURL" | sed -E "s/^[[:space:]]*(psql[[:space:]]+)?['\"]?//; s/['\"]?[[:space:]]*$//")
+if [ -n "$DBURL" ] && ! printf '%s' "$DBURL" | grep -Eq '^postgres(ql)?://'; then
+  echo "The database address must start with postgresql:// – copy it again from Neon (Connect → Copy snippet)."; exit 1
 fi
+# Keep only the address part and use plain sslmode=require (older psql versions reject
+# some newer query parameters such as channel_binding).
+[ -n "$DBURL" ] && DBURL="${DBURL%%\?*}?sslmode=require"
 
-OTPAUTH="otpauth://totp/DiDe%20(${U})?secret=${TOTP_SECRET}&issuer=DiDe"
-echo "Scan this QR code with your authenticator app (skip it if this key is already on your phone):"
-docker exec dide-app node -e "require('qrcode-terminal').generate(process.argv[1], {small: true})" "$OTPAUTH"
-
-read -r -s -p "Password for ${U}: " PW; echo
-read -r -s -p "Repeat the password: " PW2; echo
-[ "$PW" = "$PW2" ] || { echo "Passwords do not match."; exit 1; }
+# 1) Password first (hidden), checked against the same policy as the database trigger
+while :; do
+  read -r -s -p "Password for ${U} (hidden while typing): " PW; echo
+  read -r -s -p "Repeat the password: " PW2; echo
+  if [ "$PW" != "$PW2" ]; then echo "Passwords do not match – try again."; continue; fi
+  if [ ${#PW} -lt 8 ] || ! [[ $PW =~ [a-z] ]] || ! [[ $PW =~ [A-Z] ]] || ! [[ $PW =~ [^a-zA-Z0-9] ]]; then
+    echo "Needs at least 8 characters, a lower-case and an upper-case letter and a symbol – try again."; continue
+  fi
+  break
+done
 
 if [ -n "$DBURL" ]; then
   PSQL=(docker exec -i dide-db psql "$DBURL")
@@ -36,6 +42,24 @@ else
   PSQL=(docker exec -i dide-db psql -U postgres -d dide_db)
 fi
 
+# 2) Check the connection and that the user name is free before showing any 2FA code
+EXISTS=$("${PSQL[@]}" -tAq -v ON_ERROR_STOP=1 -v u="$U" <<'SQL'
+SELECT count(*) FROM public.users WHERE username = :'u';
+SQL
+) || { echo "Could not connect to the database."; exit 1; }
+[ "$EXISTS" = "0" ] || { echo "User '${U}' already exists in this database."; exit 1; }
+
+# 3) 2FA key: from TOTP_SECRET, otherwise a new one (never printed as text)
+if [ -z "${TOTP_SECRET:-}" ]; then
+  TOTP_SECRET=$(docker exec dide-app node -e "console.log(require('speakeasy').generateSecret({length: 20}).base32)")
+fi
+OTPAUTH="otpauth://totp/DiDe%20(${U})?secret=${TOTP_SECRET}&issuer=DiDe"
+echo "Scan this QR code with your authenticator app. Do not take a screenshot of it."
+docker exec dide-app node -e "require('qrcode-terminal').generate(process.argv[1], {small: true})" "$OTPAUTH"
+read -r -p "After scanning, press Enter – the screen is then cleared and the account is created ... " _
+printf '\033[2J\033[3J\033[H'   # clear screen and scrollback so the QR code is not left visible
+
+# 4) Create the account
 "${PSQL[@]}" -v ON_ERROR_STOP=1 -q \
   -v u="$U" -v n="$NAME" -v e="$EMAIL" -v pw="$PW" -v s="$TOTP_SECRET" <<'SQL'
 BEGIN;
