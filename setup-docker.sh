@@ -3,7 +3,8 @@
 #
 #   ./setup-docker.sh            build the image from this repository and start
 #   ./setup-docker.sh --pull     use the ready-made image ghcr.io/rabiademr/dide-app instead of building
-#   ./setup-docker.sh --seed     also load 50,000 synthetic events (to see viewport loading / clustering)
+#   ./setup-docker.sh --seed     also load 50,000 synthetic events (viewport loading / clustering), spread over
+#                                five demo event types, every 7th with a test photo (cluster rings, filters)
 #   (the options can be combined)
 #
 # On the first run docker.env is created from docker.env.example and the three secrets
@@ -56,6 +57,11 @@ fi
 if $SEED; then
   echo "Loading 50,000 synthetic events ..."
   docker exec -i dide-db psql -q -U postgres -d dide_db -v n=50000 < performance/seed_events.sql
+  echo "Adding the five demo event types, spreading the events over them and giving every 7th a test photo ..."
+  docker exec -i dide-db psql -q -U postgres -d dide_db < performance/demo_event_types.sql > /dev/null
+  docker exec -i dide-db psql -q -U postgres -d dide_db < performance/distribute_event_types.sql > /dev/null
+  docker cp public/uploads/loadtest_sample.jpg dide-app:/app/public/uploads/ > /dev/null 2>&1 || true
+  docker exec -i dide-db psql -q -U postgres -d dide_db < performance/add_test_photos.sql > /dev/null
 fi
 
 cat <<'EOF'

@@ -428,7 +428,16 @@ cd GMT458-Final-Project-DiDE
 ```
 `setup-docker.sh` creates `docker.env` with random secrets on the first run, starts PostGIS and the app and waits
 until both are healthy. Without `--pull` it builds the image from the source; without `--seed` the database only
-contains the example users.
+contains the example users. `--seed` loads the same demo as on the deployed site: 50,000 synthetic events spread
+over five event types, every 7th with a (clearly marked) test photo – so the cluster rings and the filters of
+sections f and g can be tried at once.
+
+**What to try:**
+* as a visitor: zoom out → clusters with the event-type ring (mouse-over lists the counts), zoom in → single events;
+* logged in (e.g. an example user, password `12345Aa!.`): **Filter** button top right – event type, photo, date;
+* as a supervisor: create your own account with 2FA –
+  `bash docs/initial_setup/add_supervisor.sh <username> "<name>" <email>` (the password is asked hidden, scan the
+  QR code with an authenticator app), then log in and open *Yönetim / Management* → *Olay Türleri / Event types*.
 
 Tested like a peer would: a fresh clone into a new folder, then the single command – `docker.env` was created,
 the image was pulled, both containers became healthy and the 50,000 events were loaded in about one minute:
